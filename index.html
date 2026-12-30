@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MOOYONG</title>
+<meta name="description" content="「무용음악」 12 tracks. Useless goods and dancemusic.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MOOYONG — Useless Goods and Dancemusic">
+<meta property="og:description" content="「무용음악」 12 tracks. Turn the object. The music changes.">
+<meta property="og:url" content="https://kimseonjun179.github.io/">
+<meta property="og:image" content="https://kimseonjun179.github.io/img/11.jpg">
 <meta name="claude:search" content="A mock online select shop that sells useless objects as dance music tracks. Tap one of twelve items, turn it to change how its 30-second demo sounds, add it to a bag and check out for a price that is never charged. Plain late-1990s handmade web shop look with serif text, blue links and ruled lines.">
 <style>
 body{margin:0;background:#fff;color:#111;font:14px/1.5 "Times New Roman",Times,serif;color-scheme:light}
@@ -105,6 +111,7 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 <section id="home">
  <div class="ticker" aria-hidden="true"><span>*** Nothing will be shipped *** Twelve useless objects now available *** Please turn them gently ***</span></div>
  <h1>Welcome.</h1>
+ <p><b>&#12300;&#47924;&#50857;&#51020;&#50501;&#12301; 12 tracks. Coming soon.</b></p>
  <p>MOOYONG sells objects that have no use.</p>
  <p>Each object comes with one piece of dance music. Twelve objects are currently available.</p>
  <p>Please select <button class="link" data-go="shop">Dancemusic</button>.</p>
@@ -131,16 +138,15 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 </section>
 
 <section id="shop" hidden>
- <div class="crumb"><span>MOOYONG &gt; DANCEMUSIC</span><span>12 items</span></div>
+ <div class="crumb"><span>MOOYONG &gt; DANCEMUSIC</span><span>12 tracks</span></div>
  <div class="grid" id="grid"></div>
- <p class="note">Draft.</p>
 </section>
 
 <section id="pdp" hidden>
  <button class="back" id="back">[Back to list]</button>
  <div id="stage"></div>
  <input type="range" id="turn" min="0" max="360" value="0" aria-label="Rotate object">
- <p class="hint">&lsaquo;&ensp;Drag to rotate&ensp;&rsaquo;</p>
+ <p class="hint">&lsaquo;&ensp;Turn it. The music changes.&ensp;&rsaquo;</p>
  <div class="info">
   <h1 id="name"></h1>
   <p id="meta"></p>
@@ -159,18 +165,19 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 
 <script>
 const items=[
-['Sleep Mask, With Eyeholes','Queen of the Night','For sleeping while watching.'],
-['Glass Box, Key Inside','My Glass Box','The key is safe.'],
-['Concrete Runners','Daydream of Movement','Running is not advised.'],
-['Marble Deck, No Wheels','Elegance Skateboard','For standing still, elegantly.'],
-['Corked Megaphone','Even if the world doesn’t notice me','Rub to be noticed less.'],
-['Oxford, Undecided','Go? or not?','Goes. Comes back.'],
-['Torch','Looking for Light in the Dark','Sold in daylight only.'],
-['Repair Patch, With Hole','Charmant','The hole cannot be removed. It moves.'],
-['Backstep National Team Shoe','National Team of the Backstep','Rearview mirror included.'],
-['Vinyl Handkerchief','On goodbyes...','Absorbs nothing.'],
-['Wooden Mirror Ball','On a Night Like Tonight','Reflects nothing.'],
-['Earplugs, Gift Boxed','Ah… So you makin this kind of stuffs?','Bonus track.']];
+['Sleep Mask, With Eyeholes','Queen of the Night','A satin sleep mask with two eyeholes and a small crown. For sleeping while watching.'],
+['Glass Box, Key Inside','My Glass Box','A glass box with a key inside. The key is safe.'],
+['Concrete Runners','Daydream of Movement','Running shoes with concrete soles. Running is not advised.'],
+['Marble Deck, No Wheels','Elegance Skateboard','A marble skateboard deck with no wheels. For standing still, elegantly.'],
+['Corked Megaphone','Even if the world doesn’t notice me','A megaphone plugged with a cork. Say anything.'],
+['Oxford, Undecided','Go? or not?','An oxford with a very long toe at both ends. Goes. Comes back.'],
+['Torch','Looking for Light in the Dark','A torch bent back toward itself. Sold in daylight only.'],
+['Repair Patch, With Hole','Charmant','A repair patch with a hole in the middle. The hole cannot be removed. It moves.'],
+['Backstep National Team Shoe','National Team of the Backstep','A white sneaker with a rearview mirror. For going backwards safely.'],
+['Vinyl Handkerchief','On goodbyes...','A clear vinyl handkerchief. Absorbs nothing.'],
+['Wooden Mirror Ball','On a Night Like Tonight','A mirror ball made of wood. Reflects nothing.'],
+['Earplugs, Gift Boxed','Ah… So you makin this kind of stuffs?','Two earplugs in a velvet gift box. Bonus track.']];
+const HEAR={reverb:'Turn it: the room gets bigger.',lowpass:'Turn it: the music goes underwater.',highpass:'Turn it: the bass leaves.',phaser:'Turn it: the sound starts to swirl.',sidechain:'Turn it: the music starts to pump.'};
 const price=[68000, 248000, 389000, 520000, 178000, 459000, 94000, 38000, 299000, 52000, 218000, 46000];
 const won=n=>'₩'+n.toLocaleString('en-US');
 const shots=[4,4,3,4,2,3,3,2,3,2,2,2];
@@ -179,10 +186,15 @@ const art=(i,id='')=>`<img src="img/${no(i)}.jpg" alt="${items[i][0]}" draggable
 const $=i=>document.getElementById(i);
 let bag=[],cur=0,done=false;
 
-$('grid').innerHTML=items.map((t,i)=>`<button class="item" data-i="${i}"><span class="pic">${art(i)}</span><b>${no(i)} ${t[0]}</b><span>${won(price[i])}</span></button>`).join('');
+$('grid').innerHTML=items.map((t,i)=>`<button class="item" data-i="${i}"><span class="pic">${art(i)}</span><b>Track ${no(i)}</b><span>${won(price[i])}</span></button>`).join('');
 
-function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';$('bagBtn').className=v==='bag'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp')stop();scrollTo(0,0)}
-function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="img/turn/${no(i)}_0.jpg" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=t[0];$('meta').textContent=`Track ${no(i)} — ${t[1]} · ${won(price[i])}`;$('desc').textContent=t[2]+' Turn it.';sync();show('pdp');setAngle(0);start()}
+/* browser back / forward */
+let popping=false;
+function route(v){if(popping)return;const h=v==='home'?'':v==='pdp'?'#t'+no(cur):'#'+v;if(location.hash===h)return;try{history.pushState(null,'',h||location.pathname+location.search)}catch(e){}}
+function render(){popping=true;const h=location.hash,m=h.match(/^#t(0[1-9]|1[0-2])$/);if(m)open(+m[1]-1);else if(h==='#bag'){cart();show('bag')}else show(h==='#shop'?'shop':'home');popping=false}
+addEventListener('popstate',render);
+function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';$('bagBtn').className=v==='bag'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp')stop();scrollTo(0,0);route(v)}
+function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="img/turn/${no(i)}_0.jpg" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=`Track ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=t[2]+' '+HEAR[MODE[i]];sync();show('pdp');setAngle(0);start()}
 function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
 let receipt={sum:0,no:'000000'};
@@ -194,7 +206,8 @@ function cart(){
   <div class="total"><span>Total</span><span><s>${won(receipt.sum)}</s> ₩0</span></div>
   <p>What you bought does not exist,<br>so it can never break.</p>
   <p>There is no parcel to wait for.<br>You already have all of it.</p>
-  <p class="hanja">無用之用<br><small>the use of the useless</small></p></div>
+  <p class="hanja">無用之用<br><small>the use of the useless</small></p>
+  <p>&#12300;&#47924;&#50857;&#51020;&#50501;&#12301; is not useless enough yet.<br>Follow @mooyongeumak.</p></div>
   <div class="support"><p>Support @mooyongeumak</p>
   <form id="note"><textarea id="msg" rows="4" maxlength="300" placeholder="Leave a note. No name needed." aria-label="Anonymous note" required></textarea>
   <button class="buy" type="submit">Send anonymously</button></form><p id="noteState" role="status"></p></div>`:
@@ -215,7 +228,7 @@ $('cart').addEventListener('submit',async e=>{
 
 /* 30-second clips; 0 > 180 adds the effect, 180 > 360 takes it away */
 const MODE=['phaser','reverb','highpass','sidechain','lowpass','highpass','sidechain','reverb','lowpass','phaser','reverb','highpass'];
-const BEAT={3:{bpm:80,first:.615},6:{bpm:84.5,first:.012}};
+const BEAT={3:{bpm:160,first:.24},6:{bpm:169,first:.012}};
 let ac,src=null,rig=null,want=-1,angle=0;const bufs={};
 const amount=()=>1-Math.abs(angle-180)/180;
 const set=(p,v)=>{p.cancelScheduledValues(ac.currentTime);p.setTargetAtTime(v,ac.currentTime,.012)};
@@ -296,6 +309,7 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button');if
 const boot=d=>{bag=d?.bag||[];sync()};
 window.claude?.hot?.snapshot(()=>({bag}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+if(location.hash)render();
 /* 홈: 오늘의 물건(날짜마다 교체)과 이 기기의 방문 횟수 */
 {const d=new Date(),k=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%12;
 $('todayImg').src=`img/${no(k)}.jpg`;$('todayName').textContent=items[k][0];
