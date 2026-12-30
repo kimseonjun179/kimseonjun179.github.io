@@ -64,7 +64,7 @@ h1,h2{font-size:17px;margin:0 0 8px}
 #helper #say{margin:0 0 6px;max-width:170px;background:#ffffe1;border:1px solid #000;padding:6px 8px;font:12px/1.35 'Courier New',monospace;text-align:left}
 #plug{padding:0;background:none;border:0;cursor:pointer;animation:sway 1.2s steps(2,jump-none) infinite}
 #plug svg{display:block;width:64px;height:80px;shape-rendering:crispEdges}
-#plug .f2{display:none}#plug.b .f1{display:none}#plug.b .f2{display:inline}
+#plug .f2,#plug .f3{display:none}#plug.sad{animation:none}#plug.sad .f1,#plug.sad .f2{display:none}#plug.sad .f3{display:inline}#plug.b .f1{display:none}#plug.b .f2{display:inline}
 #bye{position:absolute;bottom:0;right:66px;width:22px;height:22px;padding:0;background:#ddd;border:1px solid #555;font:12px 'Courier New',monospace}
 @keyframes sway{0%{transform:rotate(-7deg)}100%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){#plug{animation:none}}
@@ -97,9 +97,9 @@ footer{border-top:1px solid #999;margin-top:28px;padding-top:6px;text-align:cent
  <p>You have visited this page <span class="counter" id="count">000001</span> time(s).</p>
  <p class="small">Best viewed with sound on.</p>
  <div id="helper">
-  <p id="say">Hi. I am an earplug.</p>
+  <p id="say" role="status">hi... i am an earplug.</p>
   <button id="plug" type="button" aria-label="Talk to the earplug"></button>
-  <button id="bye" type="button" aria-label="Dismiss the earplug">x</button>
+  <button id="bye" type="button" aria-label="Close">x</button>
  </div>
 </section>
 
@@ -271,16 +271,19 @@ let n=1;try{n=(+localStorage.getItem('mooyongVisits')||0)+1;localStorage.setItem
 $('count').textContent=String(n).padStart(6,'0')}
 /* 홈: 춤추는 귀마개 (오리지널 픽셀 캐릭터) */
 {const body=['....kkkkkk......','..kkllooookk....','..klloooooodk...','.kllooooooooodk.','.klwwkoowwkoodk.','.klwkkoowkkoodk.','.kloooooooooodk.','.kloookkkkooodk.','.kloooookkoooodk','.kloooooooooodk.','.kloooooooooodk.','..kooooooooddk..','...kkkkkkkkkk...'];
-const C={k:'#1a1a1a',o:'#ff9d2e',l:'#ffd08a',d:'#c96f10',w:'#fff'};
+const sad=[...body.slice(0,4),'.kwkkkooowkkkdk.','.kkkkkoookkkkdk.','.kkkwkoookkwkdk.','.koboooooooobdk.','.kloookkkkkoodk.','.klookoooookodk.',...body.slice(10)];
+const C={b:'#5ab4ff',k:'#1a1a1a',o:'#ff9d2e',l:'#ffd08a',d:'#c96f10',w:'#fff'};
 const frames=[['.....k....k.....','....k......k....','...kk......kk...'],['....k......k....','....k......k....','...kk.....kk....']];
 const arms=[[[0,2],[1,3],[16,6],[17,5]],[[0,6],[1,5],[16,2],[15,3]]];
 const rect=(x,y,c)=>`<rect x="${x+1}" y="${y}" width="1" height="1" fill="${c}"/>`;
 const draw=(rows,dy)=>rows.map((r,y)=>[...r].map((ch,x)=>C[ch]?rect(x,y+dy,C[ch]):'').join('')).join('');
-$('plug').innerHTML=`<svg viewBox="0 0 20 20">${frames.map((legs,f)=>`<g class="f${f+1}">${draw(body,2)}${draw(legs,15)}${arms[f].map(([x,y])=>rect(x-1,y+5,C.k)).join('')}</g>`).join('')}</svg>`;
-const lines=['Hi. I am an earplug.','I cannot help you.','Turn the objects. Or do not.','Everything is for sale. Nothing ships.','I heard nothing.'];
-let n=0;
-$('plug').onclick=e=>{e.stopPropagation();$('say').textContent=lines[n=(n+1)%lines.length]};
-$('bye').onclick=e=>{e.stopPropagation();$('helper').remove()};
+$('plug').innerHTML=`<svg viewBox="0 0 20 20">${frames.map((legs,f)=>`<g class="f${f+1}">${draw(body,2)}${draw(legs,15)}${arms[f].map(([x,y])=>rect(x-1,y+5,C.k)).join('')}</g>`).join('')}<g class="f3">${draw(sad,2)}${draw(frames[0],15)}${[[0,9],[0,10],[17,9],[17,10]].map(([x,y])=>rect(x-1,y,C.k)).join('')}</g></svg>`;
+const lines=['hi... i am an earplug.','i have one job. i am not doing it.','i lost my other half.','you can ignore me. i am used to it.','i practiced this dance. did you see.','i was in a pocket for a year.','i am mostly foam.'];
+const pleas=['am i... useless?','be honest. am i useless.','i can be smaller.','ok. i will stand here quietly.','i have nowhere else to go.','you pressed it again.','even the key in the box has a box.'];
+let n=0,m=0,t;
+const talk=(line,isSad)=>{clearTimeout(t);$('say').textContent=line;$('plug').classList.toggle('sad',isSad);if(isSad)t=setTimeout(()=>$('plug').classList.remove('sad'),3500)};
+$('plug').onclick=e=>{e.stopPropagation();talk(lines[n=(n+1)%lines.length],false)};
+$('bye').onclick=e=>{e.stopPropagation();talk(pleas[m++%pleas.length],true)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>$('plug')?.classList.toggle('b'),600)}
 </script>
 </body>
