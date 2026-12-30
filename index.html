@@ -81,7 +81,9 @@ footer{border-top:1px solid #999;margin-top:28px;padding-top:6px;text-align:cent
 header{background:#c9c9c9;padding:12px 0 14px;margin-top:8px}
 .logo{font-size:46px;line-height:1.1;letter-spacing:-.03em;text-shadow:var(--wa)}
 .sub{font-weight:bold;letter-spacing:-.01em;margin-top:4px;text-shadow:1px 1px 0 #fff}
-nav{background:#c9c9c9;padding:6px 4px}
+nav{background:#c9c9c9;padding:0 4px;height:52px;display:flex;align-items:center;justify-content:center}
+nav button{line-height:1;white-space:nowrap}
+nav button:focus:not(:focus-visible){outline:none}
 nav button{font-size:21px;font-weight:bold;letter-spacing:-.03em;color:#111;text-decoration:none;text-shadow:var(--wa)}
 nav .on::before{content:"\25B6";font-size:13px;margin-right:4px}
 nav .on{font-size:25px}
@@ -179,7 +181,7 @@ let bag=[],cur=0,done=false;
 
 $('grid').innerHTML=items.map((t,i)=>`<button class="item" data-i="${i}"><span class="pic">${art(i)}</span><b>${no(i)} ${t[0]}</b><span>${won(price[i])}</span></button>`).join('');
 
-function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp')stop();scrollTo(0,0)}
+function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';$('bagBtn').className=v==='bag'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp')stop();scrollTo(0,0)}
 function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="img/turn/${no(i)}_0.jpg" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=t[0];$('meta').textContent=`Track ${no(i)} — ${t[1]} · ${won(price[i])}`;$('desc').textContent=t[2]+' Turn it.';sync();show('pdp');setAngle(0);start()}
 function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
