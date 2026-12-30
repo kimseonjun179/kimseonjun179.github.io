@@ -144,7 +144,7 @@ function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=
 function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="img/turn/${no(i)}_0.jpg" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=t[0];$('meta').textContent=`Track ${no(i)} — ${t[1]} · ${won(price[i])}`;$('desc').textContent=t[2]+' Turn it.';sync();show('pdp');setAngle(0);start()}
 function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
-const NOTE={url:'',field:''};
+const NOTE={url:'https://docs.google.com/forms/d/e/1FAIpQLSdoNH_kIj-YFtHtxzc2zWpfwU-RuFEEdaYVLWyHUsz1gZU9Fw/formResponse',field:'entry.51797434'};
 function cart(){
  const total=won(bag.reduce((s,i)=>s+price[i],0));
  $('cart').innerHTML=done?`<p class="thanks">Nothing was sent.<br>There is nothing to pay.</p>
@@ -252,7 +252,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 {const d=new Date(),k=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%12;
 $('todayImg').src=`img/${no(k)}.jpg`;$('todayName').textContent=items[k][0];
 $('today').onclick=e=>{e.stopPropagation();open(k)};
-let n=1;try{n=(+localStorage.getItem('muyongVisits')||0)+1;localStorage.setItem('muyongVisits',n)}catch(e){}
+let n=1;try{n=(+localStorage.getItem('mooyongVisits')||0)+1;localStorage.setItem('mooyongVisits',n)}catch(e){}
 $('count').textContent=String(n).padStart(6,'0')}
 </script>
 </body>
