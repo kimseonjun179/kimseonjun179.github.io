@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUYONG</title>
+<meta name="claude:search" content="A mock online select shop that sells useless objects as dance music tracks. Tap one of twelve items, turn it to change how its 30-second demo sounds, add it to a bag and check out for a price that is never charged. Plain late-1990s handmade web shop look with serif text, blue links and ruled lines.">
+<style>
+body{margin:0;background:#fff;color:#111;font:14px/1.5 "Times New Roman",Times,serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px 30px}
+header{text-align:center;padding-top:18px}
+.logo{background:none;border:0;padding:0;color:#111;font:bold 26px "Times New Roman",Times,serif;letter-spacing:.15em}
+.sub{display:block}
+nav{text-align:center;border-top:3px double #555;border-bottom:3px double #555;margin:10px 0 14px;padding:4px}
+nav button{background:none;border:0;padding:0 6px;color:#00c;text-decoration:underline}
+nav .on{color:#111;text-decoration:none;font-weight:bold}
+h1,h2{font-size:17px;margin:0 0 8px}
+#home{text-align:center}
+.link,.back,.row button{background:none;border:0;padding:0;color:#00c;text-decoration:underline}
+.crumb{display:flex;justify-content:space-between;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.item{background:none;border:0;padding:0;text-align:center;font-size:12px;line-height:1.3;display:flex;flex-direction:column;align-items:center}
+.pic{display:block;width:100%;aspect-ratio:1;background:#ebe8e4;border:1px solid #999;margin-bottom:5px}
+.pic img,#stage img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.item b{color:#00c;text-decoration:underline;font-weight:normal}
+#stage{aspect-ratio:1;background:#ebe8e4;border:1px solid #999;touch-action:none;overflow:hidden;cursor:grab;margin:8px 0}
+#turn{display:block;width:70%;margin:6px auto 0;height:28px;background:none;-webkit-appearance:none;appearance:none}
+#turn::-webkit-slider-runnable-track{height:1px;background:#111}
+#turn::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:5px;margin-top:-2px;background:#111;border:0;border-radius:0;cursor:grab}
+#turn::-moz-range-track{height:1px;background:#111}
+#turn::-moz-range-thumb{width:34px;height:5px;background:#111;border:0;border-radius:0}
+.hint{margin:0;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#777}
+.read{display:flex;justify-content:space-between}
+.buy{margin-top:8px;padding:3px 16px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #999}
+.thanks{font-size:17px;text-align:center;padding:60px 0}
+.line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ccc}
+.line img{width:64px;height:64px;object-fit:cover;border:1px solid #999;flex:none}
+.line .nm{flex:1;min-width:0}.line .nm button{display:block;font-size:12px;margin-top:4px;padding:0}
+.line .pr{white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:14px 0;border-bottom:3px double #111;margin-bottom:16px}
+.wide{width:100%}
+.support{text-align:center;border-top:1px solid #999;margin-top:24px;padding-top:8px}
+.support textarea{box-sizing:border-box;width:100%;font:16px 'Times New Roman',serif;padding:8px;border:1px solid #999;border-radius:0;margin-bottom:8px}
+.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px dashed #999;padding:4px 0;font:13px 'Courier New',monospace}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+#home hr{border:0;border-top:3px ridge #bbb;margin:20px 0}
+#home h1{margin-top:18px}
+#home h2{font-size:17px;margin:0 0 10px}
+.today{display:block;margin:0 auto;padding:0;background:none;border:0;font:inherit;color:#00c;text-decoration:underline;cursor:pointer}
+.today img{display:block;width:150px;height:150px;object-fit:cover;border:1px solid #999;margin:0 auto 8px}
+.news{text-align:left;display:inline-block;margin:0;padding-left:20px}
+.new{color:#c00;font-size:12px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.counter{font:bold 14px 'Courier New',monospace;background:#000;color:#fff;padding:2px 6px;letter-spacing:.15em}
+.small{font-size:12px;color:#666}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none;padding:0;white-space:normal}.new{animation:none}}
+footer{border-top:1px solid #999;margin-top:28px;padding-top:6px;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button class="logo" id="logo">MUYONG</button><span class="sub">Useless Goods and Dancemusic</span></header>
+<nav><button class="on" id="navHome">Home</button>|<button id="enter">Dancemusic</button>|<button id="bagBtn">Bag (0)</button></nav>
+<main>
+<section id="home">
+ <div class="ticker" aria-hidden="true"><span>*** Nothing will be shipped *** Twelve useless objects now available *** Please turn them gently ***</span></div>
+ <h1>Welcome.</h1>
+ <p>MUYONG sells objects that have no use.</p>
+ <p>Each object comes with one piece of dance music. Twelve objects are currently available.</p>
+ <p>Please select <button class="link" data-go="shop">Dancemusic</button>.</p>
+ <hr>
+ <h2>Today&rsquo;s Object</h2>
+ <button class="today" id="today"><img id="todayImg" src="img/01.jpg" alt=""><span id="todayName"></span></button>
+ <hr>
+ <h2>What&rsquo;s New</h2>
+ <ul class="news">
+  <li>2026.12.31 &mdash; Shop opened. <b class="new">NEW!</b></li>
+  <li>2026.12.31 &mdash; 12 objects placed on shelves.</li>
+  <li>Full album &#12300;&#47924;&#50857;&#51020;&#50501;&#12301; still in progress.</li>
+ </ul>
+ <hr>
+ <p>Thank you for your visit.</p>
+ <p>You have visited this page <span class="counter" id="count">000001</span> time(s).</p>
+ <p class="small">Best viewed with sound on.</p>
+</section>
+
+<section id="shop" hidden>
+ <div class="crumb"><span>MUYONG &gt; DANCEMUSIC</span><span>12 items</span></div>
+ <div class="grid" id="grid"></div>
+ <p class="note">Draft.</p>
+</section>
+
+<section id="pdp" hidden>
+ <button class="back" id="back">[Back to list]</button>
+ <div id="stage"></div>
+ <input type="range" id="turn" min="0" max="360" value="0" aria-label="Rotate object">
+ <p class="hint">&lsaquo;&ensp;Drag to rotate&ensp;&rsaquo;</p>
+ <div class="info">
+  <h1 id="name"></h1>
+  <p id="meta"></p>
+  <p id="desc"></p>
+  <p id="load"></p>
+  <button class="buy" id="add">Add to bag</button>
+ </div>
+</section>
+
+<section id="bag" hidden>
+ <div id="cart"></div>
+</section>
+</main>
+<footer>@mooyongeumak<br>Last modified: December 31, 2026</footer>
+</div>
+
+<script>
+const items=[
+['Sleep Mask, With Eyeholes','Queen of the Night','For sleeping while watching.'],
+['Glass Box, Key Inside','My Glass Box','The key is safe.'],
+['Concrete Runners','Movement, Imagined','Running is not advised.'],
+['Marble Deck, No Wheels','Elegance Skateboard','For standing still, elegantly.'],
+['Corked Megaphone','Even If the World Doesn’t Notice','Rub to be noticed less.'],
+['Oxford, Undecided','Should I? Should I Not?','Goes. Comes back.'],
+['Torch','Light, Within the Dark','Sold in daylight only.'],
+['Repair Patch, With Hole','Charmant','The hole cannot be removed. It moves.'],
+['Backstep National Team Shoe','National Team of the Backstep','Rearview mirror included.'],
+['Vinyl Handkerchief','On Goodbyes','Absorbs nothing.'],
+['Wooden Mirror Ball','On a Night Like Tonight','Reflects nothing.'],
+['Earplugs, Gift Boxed','Oh… So That’s Your Music','Bonus track.']];
+const price=[68000, 248000, 389000, 520000, 178000, 459000, 94000, 38000, 299000, 52000, 218000, 46000];
+const won=n=>'₩'+n.toLocaleString('en-US');
+const shots=[4,4,3,4,2,3,3,2,3,2,2,2];
+const no=i=>String(i+1).padStart(2,'0');
+const art=(i,id='')=>`<img src="img/${no(i)}.jpg" alt="${items[i][0]}" draggable="false" ${id}>`;
+const $=i=>document.getElementById(i);
+let bag=[],cur=0,done=false;
+
+$('grid').innerHTML=items.map((t,i)=>`<button class="item" data-i="${i}"><span class="pic">${art(i)}</span><b>${no(i)} ${t[0]}</b><span>${won(price[i])}</span></button>`).join('');
+
+function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp')stop();scrollTo(0,0)}
+function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="img/turn/${no(i)}_0.jpg" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=t[0];$('meta').textContent=`Track ${no(i)} — ${t[1]} · ${won(price[i])}`;$('desc').textContent=t[2]+' Turn it.';sync();show('pdp');setAngle(0);start()}
+function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
+/* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
+const NOTE={url:'',field:''};
+function cart(){
+ const total=won(bag.reduce((s,i)=>s+price[i],0));
+ $('cart').innerHTML=done?`<p class="thanks">Nothing was sent.<br>There is nothing to pay.</p>
+  <div class="support"><p>Support @mooyongeumak</p>
+  <form id="note"><textarea id="msg" rows="4" maxlength="300" placeholder="Leave a note. No name needed." aria-label="Anonymous note" required></textarea>
+  <button class="buy" type="submit">Send anonymously</button></form><p id="noteState" role="status"></p></div>`:
+ bag.length?bag.map(i=>`<div class="line"><img src="img/${no(i)}.jpg" alt=""><span class="nm">${no(i)} ${items[i][0]}<button data-rm="${i}">Remove</button></span><span class="pr">${won(price[i])}</span></div>`).join('')+
+  `<div class="total"><span>Total</span><span>${total}</span></div><button class="buy wide" id="pay">Pay ${total}</button>`:
+ '<p class="thanks">Your bag is empty.</p>';
+}
+$('cart').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const msg=$('msg').value.trim(),state=$('noteState'),btn=e.target.querySelector('button');
+ if(!msg)return;
+ if(!NOTE.url){state.textContent='The mailbox is not open yet. Your note was not sent.';return}
+ btn.disabled=true;
+ try{await fetch(NOTE.url,{method:'POST',mode:'no-cors',body:new URLSearchParams({[NOTE.field]:msg})});$('msg').value='';state.textContent='Sent. Thank you.'}
+ catch(err){state.textContent='Not sent. Please try again.'}
+ btn.disabled=false;
+});
+
+/* 30-second clips; 0 > 180 adds the effect, 180 > 360 takes it away */
+const MODE=['phaser', 'sidechain', 'phaser', 'reverb', 'reverb', 'sidechain', 'lowpass', 'reverb', 'highpass', 'highpass', 'sidechain', 'lowpass'];
+const BEAT={1:{bpm:142,first:.04},5:{bpm:128,first:.035},10:{bpm:105,first:.05}};
+let ac,src=null,rig=null,want=-1,angle=0;const bufs={};
+const amount=()=>1-Math.abs(angle-180)/180;
+const set=(p,v)=>{p.cancelScheduledValues(ac.currentTime);p.setTargetAtTime(v,ac.currentTime,.012)};
+const node=(type,opts={})=>{const n=ac['create'+type]();for(const k in opts){if(n[k]instanceof AudioParam)n[k].value=opts[k];else n[k]=opts[k]}return n};
+function build(mode,buf){
+ const input=node('Gain'),out=node('Gain'),all=[input,out];let update,off=()=>{},run=()=>{},loop=null;
+ const add=(t,o)=>{const n=node(t,o);all.push(n);return n};
+ if(mode==='lowpass'||mode==='highpass'){
+  const f=add('BiquadFilter',{type:mode,Q:2.5});input.connect(f).connect(out);
+  update=x=>set(f.frequency,mode==='lowpass'?20000*Math.pow(.01,x):20*Math.pow(250,x));
+ }else if(mode==='reverb'){
+  const len=ac.sampleRate*3,ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}
+  const dry=add('Gain'),wet=add('Gain',{gain:0}),verb=add('Convolver',{buffer:ir});
+  input.connect(dry).connect(out);input.connect(verb).connect(wet).connect(out);
+  update=x=>{set(dry.gain,1-x*.9);set(wet.gain,x*1.4)};
+ }else if(mode==='phaser'){
+  const dry=add('Gain'),wet=add('Gain',{gain:0}),fb=add('Gain',{gain:0}),loop=add('Delay'),lfo=add('Oscillator',{frequency:.45}),depth=add('Gain',{gain:700});
+  lfo.connect(depth);let last=input;
+  for(let i=0;i<6;i++){const ap=add('BiquadFilter',{type:'allpass',frequency:900+i*120,Q:.6});depth.connect(ap.frequency);last.connect(ap);last=ap}
+  input.connect(dry).connect(out);last.connect(wet).connect(out);last.connect(fb).connect(loop).connect(input);
+  lfo.start();off=()=>lfo.stop();
+  update=x=>{set(dry.gain,1-x*.4);set(wet.gain,x*.9);set(fb.gain,x*.45)};
+ }else{
+  /* sidechain: one duck per beat; the knob deepens and then steepens it */
+  const {bpm,first}=BEAT[cur],L=Math.round(ac.sampleRate*60/bpm),start=Math.round(first*ac.sampleRate)/ac.sampleRate;
+  const beats=Math.floor((buf.duration-start)/(L/ac.sampleRate)/4)*4;
+  loop={start,end:start+beats*L/ac.sampleRate};
+  const duck=add('Gain');input.connect(duck).connect(out);
+  const shape=fn=>{const b=ac.createBuffer(1,L,ac.sampleRate),d=b.getChannelData(0),att=ac.sampleRate*.006;for(let i=0;i<L;i++)d[i]=-fn(i/L)*Math.min(1,i/att);return b};
+  const parts=[x=>x<.55?Math.pow(1-x/.55,2):0,x=>x<.4?1:x<.9?Math.pow((.9-x)/.5,3):0].map(fn=>{const s=add('BufferSource',{buffer:shape(fn),loop:true}),g=add('Gain',{gain:0});s.connect(g).connect(duck.gain);return{s,g}});
+  update=x=>{set(parts[0].g.gain,x*(1-x)*1.6);set(parts[1].g.gain,x*x*.98)};
+  run=t=>parts.forEach(p=>p.s.start(t));
+  off=()=>parts.forEach(p=>{try{p.s.stop()}catch(e){}});
+ }
+ out.connect(ac.destination);
+ return{input,update,run,loop,kill(){off();all.forEach(n=>n.disconnect())}};
+}
+function automate(){if(rig)rig.update(amount())}
+async function start(){
+ try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+ const i=cur;if(want===i){automate();return}stop(true);want=i;
+ const note=$('load');note.textContent='Loading sound...';
+ try{
+  if(!bufs[i])bufs[i]=await ac.decodeAudioData(await (await fetch(`audio/${no(i)}.mp3`)).arrayBuffer());
+  if(want!==i)return;
+  rig=build(MODE[i],bufs[i]);automate();
+  src=ac.createBufferSource();src.buffer=bufs[i];src.loop=true;src.connect(rig.input);
+  const t=ac.currentTime+.05;if(rig.loop){src.loopStart=rig.loop.start;src.loopEnd=rig.loop.end}src.start(t,rig.loop?rig.loop.start:0);rig.run(t);note.textContent='';
+ }catch(e){if(want===i){want=-1;note.textContent='Sound did not load. Touch the object to retry.'}}
+}
+function stop(keep){want=-1;if(src){src.stop();src=null}if(rig){rig.kill();rig=null}if(ac&&!keep)ac.suspend()}
+
+/* turning */
+function setAngle(a){
+ angle=Math.round(a);if(angle<0||angle>360)angle=((angle%360)+360)%360;
+ const n=shots[cur],j=Math.floor(angle/360*n*2+.5)%(n*2),k=j<n?j:n*2-1-j,o=$('obj'),src=`img/turn/${no(cur)}_${k}.jpg`;
+ if(o.getAttribute('src')!==src)o.src=src;o.style.transform=j<n?'':'scaleX(-1)';$('turn').value=angle;
+ automate();
+}
+let lastX=null;
+const st=$('stage');
+st.onpointerdown=e=>{lastX=e.clientX;st.setPointerCapture(e.pointerId);start()};
+st.onpointermove=e=>{if(lastX===null)return;setAngle(angle+(e.clientX-lastX)*.9);lastX=e.clientX};
+st.onpointerup=st.onpointercancel=()=>{lastX=null};
+$('turn').oninput=e=>{start();setAngle(+e.target.value)};
+
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='logo'||b.id==='navHome')show('home');
+ else if(b.id==='enter'||b.id==='back'||b.dataset.go)show('shop');
+ else if(b.dataset.i)open(+b.dataset.i);
+ else if(b.id==='add'){if(!bag.includes(cur))bag.push(cur);done=false;sync()}
+ else if(b.id==='bagBtn'){cart();show('bag')}
+ else if(b.dataset.rm){bag=bag.filter(i=>i!=b.dataset.rm);cart();sync()}
+ else if(b.id==='pay'){bag=[];done=true;cart();sync()}
+});
+const boot=d=>{bag=d?.bag||[];sync()};
+window.claude?.hot?.snapshot(()=>({bag}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+/* 홈: 오늘의 물건(날짜마다 교체)과 이 기기의 방문 횟수 */
+{const d=new Date(),k=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%12;
+$('todayImg').src=`img/${no(k)}.jpg`;$('todayName').textContent=items[k][0];
+$('today').onclick=e=>{e.stopPropagation();open(k)};
+let n=1;try{n=(+localStorage.getItem('muyongVisits')||0)+1;localStorage.setItem('muyongVisits',n)}catch(e){}
+$('count').textContent=String(n).padStart(6,'0')}
+</script>
+</body>
+</html>
