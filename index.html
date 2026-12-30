@@ -68,6 +68,12 @@ h1,h2{font-size:17px;margin:0 0 8px}
 #bye{position:absolute;bottom:0;right:66px;width:22px;height:22px;padding:0;background:#ddd;border:1px solid #555;font:12px 'Courier New',monospace}
 @keyframes sway{0%{transform:rotate(-7deg)}100%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){#plug{animation:none}}
+.contact{margin:0 0 6px;font-size:15px}.contact a{display:inline-block;padding:8px 6px}
+.addr{color:#666}
+.receipt{text-align:center}.receipt h2{letter-spacing:.2em;text-transform:uppercase;font-size:20px;margin:24px 0 4px}
+.ono{font:12px 'Courier New',monospace;color:#666;margin-top:0}
+.receipt .total{text-align:left}.receipt s{color:#999;font-weight:normal;margin-right:8px}
+.hanja{font-size:24px;letter-spacing:.3em}.hanja small{font-size:12px;letter-spacing:.1em;color:#666}
 footer{border-top:1px solid #999;margin-top:28px;padding-top:6px;text-align:center;font-size:12px}
 </style>
 </head>
@@ -127,7 +133,7 @@ footer{border-top:1px solid #999;margin-top:28px;padding-top:6px;text-align:cent
  <div id="cart"></div>
 </section>
 </main>
-<footer>@mooyongeumak<br>Last modified: December 31, 2026</footer>
+<footer><p class="contact">Contact: <a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener">[Instagram]</a> <a id="mail" href="#">[E-mail]</a></p><a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener">@mooyongeumak</a><br><span class="addr">seonjun2001 (at) naver.com</span><br>Last modified: December 31, 2026</footer>
 </div>
 
 <script>
@@ -158,11 +164,17 @@ function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=
 function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="img/turn/${no(i)}_0.jpg" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=t[0];$('meta').textContent=`Track ${no(i)} — ${t[1]} · ${won(price[i])}`;$('desc').textContent=t[2]+' Turn it.';sync();show('pdp');setAngle(0);start()}
 function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
+let receipt={sum:0,no:'000000'};
 const NOTE={url:'https://docs.google.com/forms/d/e/1FAIpQLSdoNH_kIj-YFtHtxzc2zWpfwU-RuFEEdaYVLWyHUsz1gZU9Fw/formResponse',field:'entry.51797434'};
 function cart(){
  const total=won(bag.reduce((s,i)=>s+price[i],0));
- $('cart').innerHTML=done?`<p class="thanks">Nothing was sent.<br>There is nothing to pay.</p>
-  <div class="support"><p>Support @mooyongeumak</p>
+ $('cart').innerHTML=done?`<div class="receipt"><h2>Order Complete</h2>
+  <p class="ono">Order No. ${receipt.no}</p>
+  <div class="total"><span>Total</span><span><s>${won(receipt.sum)}</s> ₩0</span></div>
+  <p>What you bought does not exist,<br>so it can never break.</p>
+  <p>There is no parcel to wait for.<br>You already have all of it.</p>
+  <p class="hanja">無用之用<br><small>the use of the useless</small></p></div>
+  <div class="support"><p>Support <a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener">@mooyongeumak</a></p>
   <form id="note"><textarea id="msg" rows="4" maxlength="300" placeholder="Leave a note. No name needed." aria-label="Anonymous note" required></textarea>
   <button class="buy" type="submit">Send anonymously</button></form><p id="noteState" role="status"></p></div>`:
  bag.length?bag.map(i=>`<div class="line"><img src="img/${no(i)}.jpg" alt=""><span class="nm">${no(i)} ${items[i][0]}<button data-rm="${i}">Remove</button></span><span class="pr">${won(price[i])}</span></div>`).join('')+
@@ -258,7 +270,7 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button');if
  else if(b.id==='add'){if(!bag.includes(cur))bag.push(cur);done=false;sync()}
  else if(b.id==='bagBtn'){cart();show('bag')}
  else if(b.dataset.rm){bag=bag.filter(i=>i!=b.dataset.rm);cart();sync()}
- else if(b.id==='pay'){bag=[];done=true;cart();sync()}
+ else if(b.id==='pay'){receipt={sum:bag.reduce((s,i)=>s+price[i],0),no:String(Date.now()).slice(-6)};bag=[];done=true;cart();sync()}
 });
 const boot=d=>{bag=d?.bag||[];sync()};
 window.claude?.hot?.snapshot(()=>({bag}));
@@ -285,6 +297,7 @@ const talk=(line,isSad)=>{clearTimeout(t);$('say').textContent=line;$('plug').cl
 $('plug').onclick=e=>{e.stopPropagation();talk(lines[n=(n+1)%lines.length],false)};
 $('bye').onclick=e=>{e.stopPropagation();talk(pleas[m++%pleas.length],true)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>$('plug')?.classList.toggle('b'),600)}
+$('mail').href='mailto:'+['seonjun2001','naver.com'].join('@');
 </script>
 </body>
 </html>
