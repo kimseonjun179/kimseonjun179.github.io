@@ -196,7 +196,10 @@ const price=[68000, 248000, 389000, 520000, 178000, 459000, 94000, 680000, 29900
 const won=n=>'₩'+n.toLocaleString('en-US');
 const shots=[4,4,3,4,2,3,3,1,3,2,1,1];
 /* 1 = 새 사진 한 장만. 회전 컷이 오면 img/turn에 넣고 숫자를 늘리면 됨 */
-const frame=(i,k)=>shots[i]>1?`img/turn/${no(i)}_${k}.jpg`:`img/${no(i)}.jpg?2`;
+/* 진짜 한 바퀴 컷이 온 상품: 번호(0부터):장수. 파일은 img/spin */
+const SPIN={0:18,1:24};
+const spin=(i,k)=>`img/spin/${no(i)}_${String(k).padStart(2,'0')}.webp`;
+const frame=(i,k)=>SPIN[i]?spin(i,k):shots[i]>1?`img/turn/${no(i)}_${k}.jpg`:`img/${no(i)}.jpg?2`;
 const no=i=>String(i+1).padStart(2,'0');
 const art=(i,id='')=>`<img src="img/${no(i)}.jpg?2" alt="${items[i][0]}" draggable="false" ${id}>`;
 const $=i=>document.getElementById(i);
@@ -210,7 +213,7 @@ function route(v){if(popping)return;const h=v==='home'?'':v==='pdp'?'#t'+no(cur)
 function render(){popping=true;const h=location.hash,m=h.match(/^#t(0[1-9]|1[0-2])$/);if(m)open(+m[1]-1);else if(h==='#bag'){cart();show('bag')}else show(h==='#shop'?'shop':'home');popping=false}
 addEventListener('popstate',render);
 function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';$('bagBtn').className=v==='bag'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp'){stop();$('noise').hidden=true}scrollTo(0,0);route(v)}
-function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="${frame(i,0)}" alt="${t[0]}" draggable="false">`;for(let k=1;k<shots[i];k++)new Image().src=`img/turn/${no(i)}_${k}.jpg`;$('name').textContent=`Track ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=t[2]+' '+HEAR[MODE[i]];sync();show('pdp');setAngle(0);start()}
+function open(i){cur=i;const t=items[i];$('stage').innerHTML=`<img id="obj" src="${frame(i,0)}" alt="${t[0]}" draggable="false">`;for(let k=1;k<(SPIN[i]||shots[i]);k++)new Image().src=frame(i,k);$('name').textContent=`Track ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=t[2]+' '+HEAR[MODE[i]];sync();show('pdp');setAngle(0);start()}
 function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
 let receipt={sum:0,no:'000000'};
@@ -307,7 +310,7 @@ function stop(keep){want=-1;if(src){src.stop();src=null}if(rig){rig.kill();rig=n
 /* turning */
 function setAngle(a){
  angle=Math.round(a);if(angle<0||angle>360)angle=((angle%360)+360)%360;
- const n=shots[cur],j=Math.floor(angle/360*n*2+.5)%(n*2),k=j<n?j:n*2-1-j,o=$('obj'),src=frame(cur,k);
+ const s=SPIN[cur],n=s||shots[cur],j=s?Math.round(angle/360*s)%s:Math.floor(angle/360*n*2+.5)%(n*2),k=j<n?j:n*2-1-j,o=$('obj'),src=frame(cur,k);
  if(o.getAttribute('src')!==src)o.src=src;o.style.transform=j<n||n<2?'':'scaleX(-1)';$('turn').value=angle;
  automate();
 }
