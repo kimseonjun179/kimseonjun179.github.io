@@ -1,4 +1,4 @@
-Nanum Myeongjo, Gaegu: SIL Open Font License 1.1 (subset)
+Nanum Myeongjo: SIL Open Font License 1.1 (subset)
 UnGungseo (은 궁서) 1.02: Copyright (c) 1998-2008 Koaunghi Un. GNU General Public License v2.
   Modified January 2027: converted to WOFF2 and split into gungseo.woff2 / gungseo-more.woff2 by character range.
   Source font: https://www.npmjs.com/package/@fontpkg/un-gungseo
