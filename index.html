@@ -110,40 +110,68 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 #noise .row{display:flex;gap:8px;justify-content:center;padding:14px 10px}
 #noise button{background:#c0c0c0;border:3px outset #fff;padding:8px 12px;font:14px "Times New Roman",Times,serif;color:#000;cursor:pointer;touch-action:manipulation;text-decoration:none}
 #noise button:active{border-style:inset}
+/* 언어 스위치 */
+.lang{display:flex;justify-content:center;align-items:center;gap:2px;margin:-4px 0 6px;font:bold 15px "Times New Roman",Times,serif}
+.lang button{min-width:52px;min-height:44px;background:none;border:0;padding:0 10px;font:inherit;color:#00c;text-decoration:underline}
+.lang [aria-pressed=true]{color:#111;text-decoration:none}.lang [aria-pressed=true]::before{content:"\25B6";font-size:10px;margin-right:4px}
+.lang i{font-style:normal;color:#777}
+/* ===== KR: 세기말 포토샵 6.0 (굴림 비트맵 + 레이어 스타일). 글꼴은 모두 SIL OFL ===== */
+@font-face{font-family:KGulim;src:url(font/galmuri.woff2) format("woff2");font-display:swap}
+@font-face{font-family:KGulim;font-weight:700;src:url(font/galmuri-b.woff2) format("woff2");font-display:swap}
+@font-face{font-family:KHead;src:url(font/headline.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:KHand;src:url(font/gaegu.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:lang(ko) body{font-family:KGulim,Gulim,Dotum,sans-serif;font-size:13px;line-height:1.75;word-break:keep-all;letter-spacing:-.01em}
+:lang(ko) .item,:lang(ko) .small,:lang(ko) footer,:lang(ko) .ono,:lang(ko) .hanja small{font-size:12px}
+:lang(ko) .ticker,:lang(ko) #helper #say,:lang(ko) .hint,:lang(ko) .ono{font-family:KGulim,Gulim,sans-serif;letter-spacing:0}
+:lang(ko) .hint,:lang(ko) .receipt h2{letter-spacing:0}
+:lang(ko) .contact{font-size:13px}
+:lang(ko) .support textarea{font-family:KGulim,Gulim,sans-serif}
+:lang(ko) #noise p,:lang(ko) #noise small,:lang(ko) #noise button{font-family:KGulim,Gulim,sans-serif}:lang(ko) #noise p{font-size:16px}:lang(ko) #noise button{font-size:13px}
+:lang(ko) #sw{font-family:KHand,cursive;font-size:36px}
+:lang(ko) .hanja{font-family:"Times New Roman",Batang,serif}
+/* 레이어 스타일: 그라디언트 오버레이 + 안쪽 엠보스 + 흰 획 + 드롭 섀도 */
+:lang(ko) :is(h1,h2,.sub,nav button){font-family:KHead,HYHeadLine,sans-serif;font-weight:400;letter-spacing:-.02em;text-shadow:none;color:#111}
+:lang(ko) :is(h1,h2)>span,:lang(ko) :is(h1,h2):not(:has(>span)){background:linear-gradient(#9a9a9a 14%,#4a4a4a 44%,#000 52%,#6e6e6e 86%) center/100% 1.35em;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;width:fit-content;padding:0 6px;filter:drop-shadow(0 -1px 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(1px 0 0 #fff) drop-shadow(3px 3px 1.5px rgba(0,0,0,.6))}
+:lang(ko) :is(h1,h2,#home h2,.receipt h2,#name){font-size:26px;line-height:1.35}
+:lang(ko) :is(#home h1,#home h2,.receipt h2){margin-left:auto;margin-right:auto}:lang(ko) #name{padding-left:0}
+:lang(ko) nav button,:lang(ko) .sub{text-shadow:var(--wa)}
+:lang(ko) .sub{font-size:16px}
+:lang(ko) nav button{font-size:20px;padding:0 5px}:lang(ko) nav .on{font-size:24px}
 </style>
 </head>
 <body>
 <div id="noise" hidden role="dialog" aria-modal="true" aria-labelledby="noiseText"><div class="win">
  <div class="bar">MOOYONG</div>
- <p id="noiseText">This shop makes noise.</p><small>or check your volume.</small>
- <div class="row"><button id="loud" type="button">OK, make noise</button><button id="shh" type="button">Shh</button></div>
+ <p id="noiseText" data-t="noise">This shop makes noise.</p><small data-t="volume">or check your volume.</small>
+ <div class="row"><button id="loud" type="button" data-t="loud">OK, make noise</button><button id="shh" type="button" data-t="shh">Shh</button></div>
 </div></div>
 <div class="wrap">
-<header><button class="logo" id="logo">MOOYONG</button><span class="sub">Useless Goods and Dancemusic</span></header>
-<nav><button class="on" id="navHome">Home</button>|<button id="enter">Dancemusic</button>|<button id="bagBtn">Bag (0)</button></nav>
+<header><button class="logo" id="logo">MOOYONG</button><span class="sub" data-t="sub">Useless Goods and Dancemusic</span></header>
+<nav><button class="on" id="navHome" data-t="home">Home</button>|<button id="enter" data-t="music">Dancemusic</button>|<button id="bagBtn">Bag (0)</button></nav>
 <main>
 <section id="home">
- <div class="ticker" aria-hidden="true"><span>*** Nothing will be shipped *** Twelve useless objects now available *** Please turn them gently ***</span></div>
- <h1>Welcome.</h1>
- <p><b>&#12300;&#47924;&#50857;&#51020;&#50501;&#12301; 12 tracks. Coming soon.</b></p>
- <p>MOOYONG sells objects that have no use.</p>
- <p>Each object comes with one piece of dance music. Twelve objects are currently available.</p>
- <p>Please select <button class="link" data-go="shop">Dancemusic</button>.</p>
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ko">KR</button><i>|</i><button type="button" data-lang="en">EN</button></div>
+ <div class="ticker" aria-hidden="true"><span data-t="ticker">*** Nothing will be shipped *** Twelve useless objects now available *** Please turn them gently ***</span></div>
+ <h1 data-t="welcome">Welcome.</h1>
+ <p><b data-t="soon">&#12300;&#47924;&#50857;&#51020;&#50501;&#12301; 12 tracks. Coming soon.</b></p>
+ <p data-t="sells">MOOYONG sells objects that have no use.</p>
+ <p data-t="each">Each object comes with one piece of dance music. Twelve objects are currently available.</p>
+ <p data-t="select">Please select <button class="link" data-go="shop">Dancemusic</button>.</p>
  <hr>
- <h2>Today&rsquo;s Object</h2>
+ <h2 data-t="today">Today&rsquo;s Object</h2>
  <button class="today" id="today"><img id="todayImg" src="img/01.jpg?4" alt=""><span id="todayName"></span></button>
  <hr>
- <h2>What&rsquo;s New</h2>
+ <h2 data-t="whatsnew">What&rsquo;s New</h2>
  <ul class="news">
-  <li>2026.12.31 &mdash; Shop opened. <b class="new">NEW!</b></li>
-  <li>2026.12.31 &mdash; 12 objects placed on shelves.</li>
-  <li>Full album &#12300;&#47924;&#50857;&#51020;&#50501;&#12301; still in progress.</li>
+  <li data-t="news1">2026.12.31 &mdash; Shop opened. <b class="new">NEW!</b></li>
+  <li data-t="news2">2026.12.31 &mdash; 12 objects placed on shelves.</li>
+  <li data-t="news3">Full album &#12300;&#47924;&#50857;&#51020;&#50501;&#12301; still in progress.</li>
  </ul>
  <hr>
- <p>Thank you for your visit.</p>
- <p>You have visited this page <span class="counter" id="count">000001</span> time(s).</p>
- <p class="small">Best viewed with sound on.</p>
- <div class="swbox"><button id="sw" type="button">Something important</button></div>
+ <p data-t="thanks">Thank you for your visit.</p>
+ <p><span data-t="count1">You have visited this page</span> <span class="counter" id="count">000001</span> <span data-t="count2">time(s).</span></p>
+ <p class="small" data-t="best">Best viewed with sound on.</p>
+ <div class="swbox"><button id="sw" type="button" data-t="important">Something important</button></div>
  <div id="helper">
   <p id="say" role="status">hi... i am an earplug.</p>
   <button id="plug" type="button" aria-label="Talk to the earplug"></button>
@@ -152,15 +180,15 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 </section>
 
 <section id="shop" hidden>
- <div class="crumb"><span>MOOYONG &gt; DANCEMUSIC</span><span>12 tracks</span></div>
+ <div class="crumb"><span data-t="crumb">MOOYONG &gt; DANCEMUSIC</span><span data-t="tracks">12 tracks</span></div>
  <div class="grid" id="grid"></div>
 </section>
 
 <section id="pdp" hidden>
- <button class="back" id="back">[Back to list]</button>
+ <button class="back" id="back" data-t="back">[Back to list]</button>
  <div id="stage"></div>
  <input type="range" id="turn" min="0" max="360" value="0" aria-label="Rotate object">
- <p class="hint">&lsaquo;&ensp;Drag to rotate&ensp;&rsaquo;</p>
+ <p class="hint" data-t="hint">&lsaquo;&ensp;Drag to rotate&ensp;&rsaquo;</p>
  <div class="info">
   <h1 id="name"></h1>
   <p id="meta"></p>
@@ -174,7 +202,7 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
  <div id="cart"></div>
 </section>
 </main>
-<footer><p class="contact">Contact: <a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener">[Instagram]</a> <a id="mail" href="#">[E-mail]</a></p>@mooyongeumak<br><span class="addr">seonjun2001 (at) naver.com</span><br>Last modified: January 3, 2027</footer>
+<footer><p class="contact"><span data-t="contact">Contact:</span> <a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener" data-t="insta">[Instagram]</a> <a id="mail" href="#" data-t="mail">[E-mail]</a></p>@mooyongeumak<br><span class="addr">seonjun2001 (at) naver.com</span><br><span data-t="modified">Last modified: January 3, 2027</span></footer>
 </div>
 
 <script>
@@ -192,6 +220,48 @@ const items=[
 ['Wooden Mirror Ball','On a Night Like Tonight','A mirror ball, mostly wood. Reflects when it feels like it.'],
 ['Earplugs, Gift Boxed','Ah… So you makin this kind of stuffs?','Two earplugs in a velvet gift box. Bonus track.']];
 const HEAR={reverb:'Turn it: the room gets bigger.',lowpass:'Turn it: the music goes underwater.',highpass:'Turn it: the bass leaves.',phaser:'Turn it: the sound starts to swirl.',sidechain:'Turn it: the music starts to pump.'};
+/* ===== 한국어 문구: 고칠 땐 여기만 ===== */
+const KO={
+noise:'이 가게는 소리가 납니다.',volume:'음량을 확인해 주세요.',loud:'네, 소리 낼게요',shh:'쉿',
+sub:'무용지물과 무용음악',home:'홈',music:'무용음악',
+ticker:'*** 아무것도 배송되지 않습니다 *** 쓸모없는 물건 12종 입고 *** 살살 돌려 주세요 ***',
+welcome:'어서 오세요.',soon:'정규앨범 「무용음악」 12곡. 곧 나옵니다.',
+sells:'MOOYONG은 쓸모없는 물건을 팝니다.',
+each:'물건마다 무용음악이 한 곡씩 딸려 있습니다.<br>현재 열두 가지가 있습니다.',
+select:'<button class="link" data-go="shop">무용음악</button>을 눌러 주세요.',
+today:'오늘의 물건',whatsnew:'새 소식',
+news1:'2026.12.31 &mdash; 가게 문 열었습니다. <b class="new">NEW!</b>',news2:'2026.12.31 &mdash; 물건 12개를 진열했습니다.',news3:'정규앨범 「무용음악」은 아직 만드는 중입니다.',
+thanks:'방문해 주셔서 감사합니다.',count1:'이 페이지에',count2:'번째 오셨습니다.',best:'소리를 켜고 보시면 가장 좋습니다.',important:'중요한 것',
+crumb:'MOOYONG &gt; 무용음악',tracks:'12곡',back:'[목록으로]',hint:'&lsaquo;&ensp;드래그해서 돌리기&ensp;&rsaquo;',
+contact:'연락처:',insta:'[인스타그램]',mail:'[이메일]',modified:'최종 수정일: 2027년 1월 3일'};
+const KO_UI={track:'트랙',add:'담기',inbag:'담김',bag:'장바구니',total:'합계',pay:'결제하기',remove:'빼기',empty:'장바구니가 비어 있습니다.',
+done:'주문 완료',ono:'주문번호',r1:'구매하신 물건은 존재하지 않습니다.<br>그래서 고장 날 일도 없습니다.',r2:'기다릴 택배도 없습니다.<br>이미 전부 받으셨습니다.',r3:'쓸모없음의 쓸모',r4:'「무용음악」은 아직 덜 무용합니다.<br>@mooyongeumak 팔로우하고 기다려 주세요.',
+support:'@mooyongeumak 응원하기',ph:'한마디 남겨 주세요. 이름은 필요 없습니다.',send:'익명으로 보내기',sent:'보냈습니다. 감사합니다.',notsent:'전송되지 않았습니다. 다시 시도해 주세요.',
+loading:'소리 불러오는 중...',fail:'소리를 불러오지 못했습니다. 물건을 눌러 다시 시도해 주세요.'};
+const KO_ITEMS=[
+['눈구멍 뚫린 수면안대','밤의여왕','눈구멍 두 개와 작은 왕관이 달린 새틴 수면안대. 보면서 주무실 분께.'],
+['열쇠가 든 유리상자','나의 유리상자','안에 열쇠가 든 유리상자. 열쇠는 안전합니다.'],
+['콘크리트 운동화','움직임의 공상','밑창이 콘크리트인 운동화. 뛰는 것은 권하지 않습니다.'],
+['바퀴 없는 대리석 데크','엘레강스 스케이트보드','바퀴 없는 대리석 스케이트보드. 우아하게 가만히 서 있는 용도.'],
+['코르크로 막은 확성기','세상이 날 알아주지 않아도','코르크로 막아 둔 확성기. 아무 말이나 하세요.'],
+['결정 못 한 옥스퍼드화','갈까?말까?','앞뒤로 코가 아주 긴 옥스퍼드화. 갑니다. 돌아옵니다.'],
+['손전등','어둠 속에서 빛을 찾아','자기 쪽으로 구부러진 손전등. 낮에만 판매합니다.'],
+['무지갯빛 길리슈트','샤르망','무지갯빛 필름으로 만든 전투용 길리슈트. 매력적으로 숨는 용도. 모두가 당신을 봅니다.'],
+['백스텝 국가대표 운동화','백스텝의 국가대표','백미러가 달린 흰 운동화. 안전하게 뒤로 가는 용도.'],
+['비닐 손수건','안녕이란…','투명한 비닐 손수건. 아무것도 흡수하지 않습니다.'],
+['나무 미러볼','오늘 같은 밤이면','거의 나무인 미러볼. 반사는 내킬 때만 합니다.'],
+['선물용 귀마개','아… 이런 음악하시는구나.','벨벳 선물 상자에 든 귀마개 두 개. 보너스 트랙.']];
+const KO_HEAR={reverb:'돌리면 방이 넓어집니다.',lowpass:'돌리면 음악이 물에 잠깁니다.',highpass:'돌리면 저음이 집에 갑니다.',phaser:'돌리면 소리가 빙빙 돕니다.',sidechain:'돌리면 음악이 울렁거립니다.'};
+const KO_LINES=['저... 저는 귀마개예요.','하는 일이 하나 있는데요. 안 하고 있어요.','제 짝을 잃어버렸어요.','무시하셔도 돼요. 익숙해요.','이 춤 연습한 건데. 보셨어요?','주머니 속에서 1년 있었어요.','저는 거의 스펀지예요.'];
+const KO_PLEAS=['저... 무용한가요?','솔직히 말해 주세요. 저 무용해요?','더 작아질 수도 있어요.','네. 여기 조용히 서 있을게요.','갈 데가 없어요.','또 누르셨네요.','상자 속 열쇠도 상자가 있는데.'];
+/* ===== 여기까지 ===== */
+const UI={track:'Track',add:'Add to bag',inbag:'In bag',bag:'Bag',total:'Total',pay:'Pay',remove:'Remove',empty:'Your bag is empty.',
+done:'Order Complete',ono:'Order No.',r1:'What you bought does not exist,<br>so it can never break.',r2:'There is no parcel to wait for.<br>You already have all of it.',r3:'the use of the useless',r4:'「무용음악」 is not useless enough yet.<br>Follow @mooyongeumak.',
+support:'Support @mooyongeumak',ph:'Leave a note. No name needed.',send:'Send anonymously',sent:'Sent. Thank you.',notsent:'Not sent. Please try again.',
+loading:'Loading sound...',fail:'Sound did not load. Touch the object to retry.'};
+let lang='en';try{if(localStorage.getItem('mooyongLang')==='ko')lang='ko'}catch(e){}
+{const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='kr')lang='ko';else if(q==='en')lang='en'}
+const ui=k=>(lang==='ko'?KO_UI:UI)[k],it=i=>(lang==='ko'?KO_ITEMS:items)[i],hear=m=>(lang==='ko'?KO_HEAR:HEAR)[m];
 const price=[68000, 248000, 389000, 520000, 178000, 459000, 94000, 680000, 299000, 52000, 218000, 46000];
 const won=n=>'₩'+n.toLocaleString('en-US');
 const shots=[4,4,3,4,2,3,3,1,3,2,1,1];
@@ -205,38 +275,38 @@ function load(i){if(reel[i])return;const r=reel[i]=[];const get=k=>{const m=new 
 function draw(){const c=$('obj'),r=reel[cur],n=SPIN[cur];if(!c||!r||!n||c.tagName!=='CANVAS')return;const k=Math.round(angle/360*n)%n;let b=-1;for(let d=0;d<=n/2&&b<0;d++){if(r[(k+d)%n])b=(k+d)%n;else if(r[(k-d+n)%n])b=(k-d+n)%n}if(b>=0&&c.dataset.k!==String(b)){c.dataset.k=b;c.getContext('2d').drawImage(r[b],0,0,c.width,c.height)}}
 const frame=(i,k)=>SPIN[i]?spin(i,k):shots[i]>1?`img/turn/${no(i)}_${k}.jpg`:`img/${no(i)}.jpg?4`;
 const no=i=>String(i+1).padStart(2,'0');
-const art=(i,id='')=>`<img src="img/${no(i)}.jpg?4" alt="${items[i][0]}" draggable="false" ${id}>`;
+const art=(i,id='')=>`<img src="img/${no(i)}.jpg?4" alt="${it(i)[0]}" draggable="false" ${id}>`;
 const $=i=>document.getElementById(i);
 let bag=[],cur=0,done=false;
 
-$('grid').innerHTML=items.map((t,i)=>`<button class="item" data-i="${i}"><span class="pic">${art(i)}</span><b>Track ${no(i)}</b><span>${won(price[i])}</span></button>`).join('');
+const shelf=()=>{$('grid').innerHTML=items.map((t,i)=>`<button class="item" data-i="${i}"><span class="pic">${art(i)}</span><b>${ui('track')} ${no(i)}</b><span>${won(price[i])}</span></button>`).join('')};shelf();
 
 /* browser back / forward */
-let popping=false;
+let popping=false,hello=()=>{};
 function route(v){if(popping)return;const h=v==='home'?'':v==='pdp'?'#t'+no(cur):'#'+v;if(location.hash===h)return;try{history.pushState(null,'',h||location.pathname+location.search)}catch(e){}}
 function render(){popping=true;const h=location.hash,m=h.match(/^#t(0[1-9]|1[0-2])$/);if(m)open(+m[1]-1);else if(h==='#bag'){cart();show('bag')}else show(h==='#shop'?'shop':'home');popping=false}
 addEventListener('popstate',render);
 function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';$('bagBtn').className=v==='bag'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp'){stop();$('noise').hidden=true}scrollTo(0,0);route(v)}
-function open(i){cur=i;const t=items[i];$('stage').innerHTML=SPIN[i]?`<canvas id="obj" width="700" height="700" role="img" aria-label="${t[0]}"></canvas>`:`<img id="obj" src="${frame(i,0)}" alt="${t[0]}" draggable="false">`;if(SPIN[i])load(i);else for(let k=1;k<shots[i];k++)new Image().src=frame(i,k);$('name').textContent=`Track ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=t[2]+' '+HEAR[MODE[i]];sync();show('pdp');setAngle(0);start()}
-function sync(){$('add').textContent=bag.includes(cur)?'In bag':'Add to bag';$('bagBtn').textContent=`Bag (${bag.length})`}
+function open(i){cur=i;const t=it(i);$('stage').innerHTML=SPIN[i]?`<canvas id="obj" width="700" height="700" role="img" aria-label="${t[0]}"></canvas>`:`<img id="obj" src="${frame(i,0)}" alt="${t[0]}" draggable="false">`;if(SPIN[i])load(i);else for(let k=1;k<shots[i];k++)new Image().src=frame(i,k);$('name').textContent=`${ui('track')} ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=t[2]+' '+hear(MODE[i]);sync();show('pdp');setAngle(0);start()}
+function sync(){$('add').textContent=ui(bag.includes(cur)?'inbag':'add');$('bagBtn').textContent=`${ui('bag')} (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
 let receipt={sum:0,no:'000000'};
 const NOTE={url:'https://docs.google.com/forms/d/e/1FAIpQLSdoNH_kIj-YFtHtxzc2zWpfwU-RuFEEdaYVLWyHUsz1gZU9Fw/formResponse',field:'entry.51797434'};
 function cart(){
  const total=won(bag.reduce((s,i)=>s+price[i],0));
- $('cart').innerHTML=done?`<div class="receipt"><h2>Order Complete</h2>
-  <p class="ono">Order No. ${receipt.no}</p>
-  <div class="total"><span>Total</span><span><s>${won(receipt.sum)}</s> ₩0</span></div>
-  <p>What you bought does not exist,<br>so it can never break.</p>
-  <p>There is no parcel to wait for.<br>You already have all of it.</p>
-  <p class="hanja">無用之用<br><small>the use of the useless</small></p>
-  <p>&#12300;&#47924;&#50857;&#51020;&#50501;&#12301; is not useless enough yet.<br>Follow @mooyongeumak.</p></div>
-  <div class="support"><p>Support @mooyongeumak</p>
-  <form id="note"><textarea id="msg" rows="4" maxlength="300" placeholder="Leave a note. No name needed." aria-label="Anonymous note" required></textarea>
-  <button class="buy" type="submit">Send anonymously</button></form><p id="noteState" role="status"></p></div>`:
- bag.length?bag.map(i=>`<div class="line"><img src="img/${no(i)}.jpg?4" alt=""><span class="nm">${no(i)} ${items[i][0]}<button data-rm="${i}">Remove</button></span><span class="pr">${won(price[i])}</span></div>`).join('')+
-  `<div class="total"><span>Total</span><span>${total}</span></div><button class="buy wide" id="pay">Pay ${total}</button>`:
- '<p class="thanks">Your bag is empty.</p>';
+ $('cart').innerHTML=done?`<div class="receipt"><h2>${ui('done')}</h2>
+  <p class="ono">${ui('ono')} ${receipt.no}</p>
+  <div class="total"><span>${ui('total')}</span><span><s>${won(receipt.sum)}</s> ₩0</span></div>
+  <p>${ui('r1')}</p>
+  <p>${ui('r2')}</p>
+  <p class="hanja">無用之用<br><small>${ui('r3')}</small></p>
+  <p>${ui('r4')}</p></div>
+  <div class="support"><p>${ui('support')}</p>
+  <form id="note"><textarea id="msg" rows="4" maxlength="300" placeholder="${ui('ph')}" aria-label="${ui('ph')}" required></textarea>
+  <button class="buy" type="submit">${ui('send')}</button></form><p id="noteState" role="status"></p></div>`:
+ bag.length?bag.map(i=>`<div class="line"><img src="img/${no(i)}.jpg?4" alt=""><span class="nm">${no(i)} ${it(i)[0]}<button data-rm="${i}">${ui('remove')}</button></span><span class="pr">${won(price[i])}</span></div>`).join('')+
+  `<div class="total"><span>${ui('total')}</span><span>${total}</span></div><button class="buy wide" id="pay">${ui('pay')} ${total}</button>`:
+ `<p class="thanks">${ui('empty')}</p>`;
 }
 $('cart').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -244,8 +314,8 @@ $('cart').addEventListener('submit',async e=>{
  if(!msg)return;
  if(!NOTE.url){state.textContent='The mailbox is not open yet. Your note was not sent.';return}
  btn.disabled=true;
- try{await fetch(NOTE.url,{method:'POST',mode:'no-cors',body:new URLSearchParams({[NOTE.field]:msg})});$('msg').value='';state.textContent='Sent. Thank you.'}
- catch(err){state.textContent='Not sent. Please try again.'}
+ try{await fetch(NOTE.url,{method:'POST',mode:'no-cors',body:new URLSearchParams({[NOTE.field]:msg})});$('msg').value='';state.textContent=ui('sent')}
+ catch(err){state.textContent=ui('notsent')}
  btn.disabled=false;
 });
 
@@ -300,14 +370,14 @@ async function start(){
  if(!asked){$('noise').hidden=false;return}
  try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!master){master=ac.createGain();master.connect(ac.destination)}}catch(e){return}
  const i=cur;if(want===i){automate();return}stop(true);want=i;
- const note=$('load');note.textContent='Loading sound...';
+ const note=$('load');note.textContent=ui('loading');
  try{
   if(!bufs[i])bufs[i]=await ac.decodeAudioData(await (await fetch(`audio/${no(i)}.mp3`)).arrayBuffer());
   if(want!==i)return;
   rig=build(MODE[i],bufs[i]);automate();
   src=ac.createBufferSource();src.buffer=bufs[i];src.loop=true;src.connect(rig.input);
   const t=ac.currentTime+.05;if(rig.loop){src.loopStart=rig.loop.start;src.loopEnd=rig.loop.end}master.gain.cancelScheduledValues(0);master.gain.setValueAtTime(0,ac.currentTime);master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(1,t+1);src.start(t,rig.loop?rig.loop.start:0);rig.run(t);note.textContent='';
- }catch(e){if(want===i){want=-1;note.textContent='Sound did not load. Touch the object to retry.'}}
+ }catch(e){if(want===i){want=-1;note.textContent=ui('fail')}}
 }
 function stop(keep){want=-1;if(src){src.stop();src=null}if(rig){rig.kill();rig=null}if(ac&&!keep)ac.suspend()}
 
@@ -339,17 +409,17 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button');if
 const boot=d=>{bag=d?.bag||[];sync()};
 window.claude?.hot?.snapshot(()=>({bag}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-if(location.hash)render();
+let TODAY=0;
 /* 홈: 오늘의 물건(날짜마다 교체)과 이 기기의 방문 횟수 */
 {const d=new Date(),k=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%12;
-$('todayImg').src=`img/${no(k)}.jpg?4`;$('todayName').textContent=items[k][0];
+$('todayImg').src=`img/${no(k)}.jpg?4`;$('todayName').textContent=it(k)[0];TODAY=k;
 $('today').onclick=e=>{e.stopPropagation();open(k)};
 let n=1;try{n=(+localStorage.getItem('mooyongVisits')||0)+1;localStorage.setItem('mooyongVisits',n)}catch(e){}
 $('count').textContent=String(n).padStart(6,'0')}
 /* 홈: 쓸데없는 큰 버튼. 다섯 번째에 위키낱말사전으로 */
 {let n=0,t;const sw=$('sw'),down=()=>{clearTimeout(t);sw.classList.add('down')},up=()=>{t=setTimeout(()=>sw.classList.remove('down'),110)};
 sw.onpointerdown=down;sw.onpointerup=sw.onpointercancel=sw.onpointerleave=up;
-sw.onclick=()=>{down();up();if(++n>=5){n=0;setTimeout(()=>location.href='https://en.wiktionary.org/wiki/'+(Math.random()<.5?'useless':'dance'),180)}};
+sw.onclick=()=>{down();up();if(++n>=5){n=0;setTimeout(()=>location.href='https://en.wiktionary.org/wiki/'+(lang==='ko'?encodeURIComponent('무용'):Math.random()<.5?'useless':'dance'),180)}};
 addEventListener('pageshow',()=>{n=0;sw.classList.remove('down')})}
 /* 홈: 춤추는 귀마개 (오리지널 픽셀 캐릭터) */
 {const body=['....kkkkkk......','..kkllooookk....','..klloooooodk...','.kllooooooooodk.','.klwwkoowwkoodk.','.klwkkoowkkoodk.','.kloooooooooodk.','.kloookkkkooodk.','.kloooookkoooodk','.kloooooooooodk.','.kloooooooooodk.','..kooooooooddk..','...kkkkkkkkkk...'];
@@ -364,9 +434,19 @@ const lines=['hi... i am an earplug.','i have one job. i am not doing it.','i lo
 const pleas=['am i... useless?','be honest. am i useless.','i can be smaller.','ok. i will stand here quietly.','i have nowhere else to go.','you pressed it again.','even the key in the box has a box.'];
 let n=0,m=0,t;
 const talk=(line,isSad)=>{clearTimeout(t);$('say').textContent=line;$('plug').classList.toggle('sad',isSad);if(isSad)t=setTimeout(()=>$('plug').classList.remove('sad'),3500)};
-$('plug').onclick=e=>{e.stopPropagation();talk(lines[n=(n+1)%lines.length],false)};
-$('bye').onclick=e=>{e.stopPropagation();talk(pleas[m++%pleas.length],true)};
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>$('plug')?.classList.toggle('b'),600)}
+$('plug').onclick=e=>{e.stopPropagation();{const L=lang==='ko'?KO_LINES:lines;talk(L[n=(n+1)%L.length],false)}};
+$('bye').onclick=e=>{e.stopPropagation();{const L=lang==='ko'?KO_PLEAS:pleas;talk(L[m++%L.length],true)}};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>$('plug')?.classList.toggle('b'),600)
+hello=()=>{n=0;talk((lang==='ko'?KO_LINES:lines)[0],false)}}
+/* 언어 바꾸기: 고르지 않으면 EN, 고르면 이 기기에 기억 */
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function speak(l,keep){lang=l;if(keep)try{localStorage.setItem('mooyongLang',l)}catch(e){}
+ document.documentElement.lang=l;const D=l==='ko'?KO:EN;
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=D[e.dataset.t]??EN[e.dataset.t]);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ shelf();sync();$('todayName').textContent=it(TODAY)[0];hello()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.lang,true)});
+speak(lang);if(location.hash)render();
 $('mail').href='mailto:'+['seonjun2001','naver.com'].join('@');
 </script>
 </body>
