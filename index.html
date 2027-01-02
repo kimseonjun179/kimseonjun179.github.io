@@ -118,7 +118,7 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 /* ===== KR: 세기말 포토샵 6.0 (굴림 비트맵 + 레이어 스타일). 글꼴은 모두 SIL OFL ===== */
 @font-face{font-family:KGulim;src:url(font/galmuri.woff2) format("woff2");font-display:swap}
 @font-face{font-family:KGulim;font-weight:700;src:url(font/galmuri-b.woff2) format("woff2");font-display:swap}
-@font-face{font-family:KHead;src:url(font/headline.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:KHead;src:url(font/myeongjo.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:KHand;src:url(font/gaegu.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :lang(ko) body{font-family:KGulim,Gulim,Dotum,sans-serif;font-size:13px;line-height:1.75;word-break:keep-all;letter-spacing:-.01em}
 :lang(ko) .item,:lang(ko) .small,:lang(ko) footer,:lang(ko) .ono,:lang(ko) .hanja small{font-size:12px}
@@ -129,11 +129,10 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 :lang(ko) #noise p,:lang(ko) #noise small,:lang(ko) #noise button{font-family:KGulim,Gulim,sans-serif}:lang(ko) #noise p{font-size:16px}:lang(ko) #noise button{font-size:13px}
 :lang(ko) #sw{font-family:KHand,cursive;font-size:36px}
 :lang(ko) .hanja{font-family:"Times New Roman",Batang,serif}
-/* 레이어 스타일: 그라디언트 오버레이 + 안쪽 엠보스 + 흰 획 + 드롭 섀도 */
-:lang(ko) :is(h1,h2,.sub,nav button){font-family:KHead,HYHeadLine,sans-serif;font-weight:400;letter-spacing:-.02em;text-shadow:none;color:#111}
-:lang(ko) :is(h1,h2)>span,:lang(ko) :is(h1,h2):not(:has(>span)){background:linear-gradient(#9a9a9a 14%,#4a4a4a 44%,#000 52%,#6e6e6e 86%) center/100% 1.35em;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;width:fit-content;padding:0 6px;filter:drop-shadow(0 -1px 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(1px 0 0 #fff) drop-shadow(3px 3px 1.5px rgba(0,0,0,.6))}
+/* 레이어 스타일: 흰 획 + 드롭 섀도 */
+:lang(ko) :is(h1,h2,.sub,nav button){font-family:KHead,Batang,serif;font-weight:400;letter-spacing:-.02em;text-shadow:none;color:#111}
+:lang(ko) :is(h1,h2,#home h2,.receipt h2,#name){text-shadow:var(--wa)}
 :lang(ko) :is(h1,h2,#home h2,.receipt h2,#name){font-size:26px;line-height:1.35}
-:lang(ko) :is(#home h1,#home h2,.receipt h2){margin-left:auto;margin-right:auto}:lang(ko) #name{padding-left:0}
 :lang(ko) nav button,:lang(ko) .sub{text-shadow:var(--wa)}
 :lang(ko) .sub{font-size:16px}
 :lang(ko) nav button{font-size:20px;padding:0 5px}:lang(ko) nav .on{font-size:24px}
