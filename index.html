@@ -9,7 +9,7 @@
 <meta property="og:title" content="MOOYONG — Useless Goods and Dancemusic">
 <meta property="og:description" content="「무용음악」 12 tracks. Turn the object. The music changes.">
 <meta property="og:url" content="https://kimseonjun179.github.io/">
-<meta property="og:image" content="https://kimseonjun179.github.io/img/11.jpg?2">
+<meta property="og:image" content="https://kimseonjun179.github.io/img/11.jpg?4">
 <meta name="claude:search" content="A mock online select shop that sells useless objects as dance music tracks. Tap one of twelve items, turn it to change how its 30-second demo sounds, add it to a bag and check out for a price that is never charged. Plain late-1990s handmade web shop look with serif text, blue links and ruled lines.">
 <style>
 body{margin:0;background:#fff;color:#111;font:14px/1.5 "Times New Roman",Times,serif;color-scheme:light}
@@ -131,7 +131,7 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
  <p>Please select <button class="link" data-go="shop">Dancemusic</button>.</p>
  <hr>
  <h2>Today&rsquo;s Object</h2>
- <button class="today" id="today"><img id="todayImg" src="img/01.jpg?2" alt=""><span id="todayName"></span></button>
+ <button class="today" id="today"><img id="todayImg" src="img/01.jpg?4" alt=""><span id="todayName"></span></button>
  <hr>
  <h2>What&rsquo;s New</h2>
  <ul class="news">
@@ -174,7 +174,7 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
  <div id="cart"></div>
 </section>
 </main>
-<footer><p class="contact">Contact: <a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener">[Instagram]</a> <a id="mail" href="#">[E-mail]</a></p>@mooyongeumak<br><span class="addr">seonjun2001 (at) naver.com</span><br>Last modified: January 1, 2027</footer>
+<footer><p class="contact">Contact: <a href="https://instagram.com/mooyongeumak" target="_blank" rel="noopener">[Instagram]</a> <a id="mail" href="#">[E-mail]</a></p>@mooyongeumak<br><span class="addr">seonjun2001 (at) naver.com</span><br>Last modified: January 3, 2027</footer>
 </div>
 
 <script>
@@ -203,9 +203,9 @@ const spin=(i,k)=>`img/spin/${no(i)}_${String(k).padStart(2,'0')}.webp?3`;
 const reel={};
 function load(i){if(reel[i])return;const r=reel[i]=[];const get=k=>{const m=new Image();m.src=spin(i,k);m.decode().then(()=>{r[k]=m;if(cur===i)draw()}).catch(()=>{m.onload=()=>{r[k]=m;if(cur===i)draw()}})};for(let k=0;k<SPIN[i];k++)get(k)}
 function draw(){const c=$('obj'),r=reel[cur],n=SPIN[cur];if(!c||!r||!n||c.tagName!=='CANVAS')return;const k=Math.round(angle/360*n)%n;let b=-1;for(let d=0;d<=n/2&&b<0;d++){if(r[(k+d)%n])b=(k+d)%n;else if(r[(k-d+n)%n])b=(k-d+n)%n}if(b>=0&&c.dataset.k!==String(b)){c.dataset.k=b;c.getContext('2d').drawImage(r[b],0,0,c.width,c.height)}}
-const frame=(i,k)=>SPIN[i]?spin(i,k):shots[i]>1?`img/turn/${no(i)}_${k}.jpg`:`img/${no(i)}.jpg?2`;
+const frame=(i,k)=>SPIN[i]?spin(i,k):shots[i]>1?`img/turn/${no(i)}_${k}.jpg`:`img/${no(i)}.jpg?4`;
 const no=i=>String(i+1).padStart(2,'0');
-const art=(i,id='')=>`<img src="img/${no(i)}.jpg?2" alt="${items[i][0]}" draggable="false" ${id}>`;
+const art=(i,id='')=>`<img src="img/${no(i)}.jpg?4" alt="${items[i][0]}" draggable="false" ${id}>`;
 const $=i=>document.getElementById(i);
 let bag=[],cur=0,done=false;
 
@@ -234,7 +234,7 @@ function cart(){
   <div class="support"><p>Support @mooyongeumak</p>
   <form id="note"><textarea id="msg" rows="4" maxlength="300" placeholder="Leave a note. No name needed." aria-label="Anonymous note" required></textarea>
   <button class="buy" type="submit">Send anonymously</button></form><p id="noteState" role="status"></p></div>`:
- bag.length?bag.map(i=>`<div class="line"><img src="img/${no(i)}.jpg" alt=""><span class="nm">${no(i)} ${items[i][0]}<button data-rm="${i}">Remove</button></span><span class="pr">${won(price[i])}</span></div>`).join('')+
+ bag.length?bag.map(i=>`<div class="line"><img src="img/${no(i)}.jpg?4" alt=""><span class="nm">${no(i)} ${items[i][0]}<button data-rm="${i}">Remove</button></span><span class="pr">${won(price[i])}</span></div>`).join('')+
   `<div class="total"><span>Total</span><span>${total}</span></div><button class="buy wide" id="pay">Pay ${total}</button>`:
  '<p class="thanks">Your bag is empty.</p>';
 }
@@ -342,7 +342,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 if(location.hash)render();
 /* 홈: 오늘의 물건(날짜마다 교체)과 이 기기의 방문 횟수 */
 {const d=new Date(),k=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)%12;
-$('todayImg').src=`img/${no(k)}.jpg`;$('todayName').textContent=items[k][0];
+$('todayImg').src=`img/${no(k)}.jpg?4`;$('todayName').textContent=items[k][0];
 $('today').onclick=e=>{e.stopPropagation();open(k)};
 let n=1;try{n=(+localStorage.getItem('mooyongVisits')||0)+1;localStorage.setItem('mooyongVisits',n)}catch(e){}
 $('count').textContent=String(n).padStart(6,'0')}
