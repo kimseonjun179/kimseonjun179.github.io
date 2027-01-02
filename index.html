@@ -115,6 +115,18 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 .lang button{min-width:52px;min-height:44px;background:none;border:0;padding:0 10px;font:inherit;color:#00c;text-decoration:underline}
 .lang [aria-pressed=true]{color:#111;text-decoration:none}.lang [aria-pressed=true]::before{content:"\25B6";font-size:10px;margin-right:4px}
 .lang i{font-style:normal;color:#777}
+/* 주문 완료 */
+.receipt h2.bang{font-size:42px;line-height:1.15;margin:22px 0 6px}
+:lang(ko) .receipt h2.bang{font-size:54px!important;line-height:1.2!important}
+#zero.hit{display:inline-block;animation:pop .35s steps(4)}
+.go .bang{animation:slam .42s cubic-bezier(.2,1.6,.4,1) both}
+.go{animation:quake .3s .2s steps(5)}
+@keyframes slam{from{transform:scale(4) rotate(-9deg);opacity:0}55%{opacity:1}to{transform:none}}
+@keyframes quake{20%{transform:translate(-5px,4px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-3px)}80%{transform:translate(3px,2px)}}
+@keyframes pop{40%{transform:scale(2)}}
+.rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+.rain i{position:absolute;top:-60px;animation:drop linear both}.rain svg{display:block;width:100%}
+@keyframes drop{from{transform:translateY(0) rotate(-20deg)}to{transform:translateY(calc(100vh + 120px)) rotate(200deg)}}
 /* ===== KR: 세기말 포토샵 6.0 (굴림 비트맵 + 레이어 스타일). 글꼴은 모두 SIL OFL ===== */
 @font-face{font-family:KGulim;src:url(font/galmuri.woff2) format("woff2");font-display:swap}
 @font-face{font-family:KGulim;font-weight:700;src:url(font/galmuri-b.woff2) format("woff2");font-display:swap}
@@ -127,7 +139,7 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
 :lang(ko) .contact{font-size:13px}
 :lang(ko) .support textarea{font-family:KGulim,Gulim,sans-serif}
 :lang(ko) #noise p,:lang(ko) #noise small,:lang(ko) #noise button{font-family:KGulim,Gulim,sans-serif}:lang(ko) #noise p{font-size:16px}:lang(ko) #noise button{font-size:13px}
-:lang(ko) #sw{font-family:KHand,cursive;font-size:36px}
+:lang(ko) #sw{font-family:KHand,cursive;font-size:30px;text-wrap:balance}
 :lang(ko) .hanja{font-family:"Times New Roman",Batang,serif}
 /* 레이어 스타일: 흰 획 + 드롭 섀도 */
 :lang(ko) :is(h1,h2,.sub,nav button){font-family:KHead,Batang,serif;font-weight:400;letter-spacing:-.02em;text-shadow:none;color:#111}
@@ -172,8 +184,8 @@ box-shadow:inset -3px -3px #404040,inset 3px 3px #fff,inset -6px -6px #808080,in
  <p class="small" data-t="best">Best viewed with sound on.</p>
  <div class="swbox"><button id="sw" type="button" data-t="important">Something important</button></div>
  <div id="helper">
-  <p id="say" role="status">hi... i am an earplug.</p>
-  <button id="plug" type="button" aria-label="Talk to the earplug"></button>
+  <p id="say" role="status">hi... i am muyoi.</p>
+  <button id="plug" type="button" aria-label="Talk to muyoi"></button>
   <button id="bye" type="button" aria-label="Close">x</button>
  </div>
 </section>
@@ -221,43 +233,43 @@ const items=[
 const HEAR={reverb:'Turn it: the room gets bigger.',lowpass:'Turn it: the music goes underwater.',highpass:'Turn it: the bass leaves.',phaser:'Turn it: the sound starts to swirl.',sidechain:'Turn it: the music starts to pump.'};
 /* ===== 한국어 문구: 고칠 땐 여기만 ===== */
 const KO={
-noise:'이 가게는 소리가 납니다.',volume:'음량을 확인해 주세요.',loud:'네, 소리 낼게요',shh:'쉿',
+noise:'소리를 켜시겠습니까?',volume:'이어폰 착용을 권합니다.',loud:'예.',shh:'싫어요.',
 sub:'무용지물과 무용음악',home:'홈',music:'무용음악',
 ticker:'*** 아무것도 배송되지 않습니다 *** 쓸모없는 물건 12종 입고 *** 살살 돌려 주세요 ***',
 welcome:'어서 오세요.',soon:'정규앨범 「무용음악」 12곡. 곧 나옵니다.',
 sells:'MOOYONG은 쓸모없는 물건을 팝니다.',
-each:'물건마다 무용음악이 한 곡씩 딸려 있습니다.<br>현재 열두 가지가 있습니다.',
+each:'물건마다 무용음악이 한 곡씩 딸려 있습니다.<br>총 열두 가지가 있습니다.',
 select:'<button class="link" data-go="shop">무용음악</button>을 눌러 주세요.',
 today:'오늘의 물건',whatsnew:'새 소식',
 news1:'2026.12.31 &mdash; 가게 문 열었습니다. <b class="new">NEW!</b>',news2:'2026.12.31 &mdash; 물건 12개를 진열했습니다.',news3:'정규앨범 「무용음악」은 아직 만드는 중입니다.',
-thanks:'방문해 주셔서 감사합니다.',count1:'이 페이지에',count2:'번째 오셨습니다.',best:'소리를 켜고 보시면 가장 좋습니다.',important:'중요한 것',
+thanks:'방문해 주셔서 감사합니다.',count1:'이 페이지에',count2:'번째 오셨습니다.',best:'소리를 켜고 보시면 가장 좋습니다.',important:'뭔가 중요해보이는 버튼',
 crumb:'MOOYONG &gt; 무용음악',tracks:'12곡',back:'[목록으로]',hint:'&lsaquo;&ensp;드래그해서 돌리기&ensp;&rsaquo;',
 contact:'연락처:',insta:'[인스타그램]',mail:'[이메일]',modified:'최종 수정일: 2027년 1월 3일'};
-const KO_UI={track:'트랙',add:'담기',inbag:'담김',bag:'장바구니',total:'합계',pay:'결제하기',remove:'빼기',empty:'장바구니가 비어 있습니다.',
-done:'주문 완료',ono:'주문번호',r1:'구매하신 물건은 존재하지 않습니다.<br>그래서 고장 날 일도 없습니다.',r2:'기다릴 택배도 없습니다.<br>이미 전부 받으셨습니다.',r3:'쓸모없음의 쓸모',r4:'「무용음악」은 아직 덜 무용합니다.<br>@mooyongeumak 팔로우하고 기다려 주세요.',
+const KO_UI={track:'트랙',add:'장바구니에 담기',inbag:'장바구니에 담김',bag:'장바구니',total:'합계',pay:'결제하기',remove:'빼기',empty:'장바구니가 비어 있습니다.',
+done:'주문 완료!',ono:'주문번호',r1:'구매하신 물건은 존재하지 않습니다.<br>그래서 고장 날 일도 없습니다.',r2:'기다릴 택배도 없습니다.<br>이미 전부 받으셨습니다.',r3:'쓸모없음의 쓸모',r4:'「무용음악」은 아직 덜 무용합니다.<br>@mooyongeumak 팔로우하고 기다려 주세요.',
 support:'@mooyongeumak 응원하기',ph:'한마디 남겨 주세요. 이름은 필요 없습니다.',send:'익명으로 보내기',sent:'보냈습니다. 감사합니다.',notsent:'전송되지 않았습니다. 다시 시도해 주세요.',
-loading:'소리 불러오는 중...',fail:'소리를 불러오지 못했습니다. 물건을 눌러 다시 시도해 주세요.'};
+loading:'소리 불러오는 중...',muted:'[소리 켜기]',fail:'소리를 불러오지 못했습니다. 물건을 눌러 다시 시도해 주세요.'};
 const KO_ITEMS=[
-['눈구멍 뚫린 수면안대','밤의여왕','눈구멍 두 개와 작은 왕관이 달린 새틴 수면안대. 보면서 주무실 분께.'],
-['열쇠가 든 유리상자','나의 유리상자','안에 열쇠가 든 유리상자. 열쇠는 안전합니다.'],
-['콘크리트 운동화','움직임의 공상','밑창이 콘크리트인 운동화. 뛰는 것은 권하지 않습니다.'],
-['바퀴 없는 대리석 데크','엘레강스 스케이트보드','바퀴 없는 대리석 스케이트보드. 우아하게 가만히 서 있는 용도.'],
-['코르크로 막은 확성기','세상이 날 알아주지 않아도','코르크로 막아 둔 확성기. 아무 말이나 하세요.'],
-['결정 못 한 옥스퍼드화','갈까?말까?','앞뒤로 코가 아주 긴 옥스퍼드화. 갑니다. 돌아옵니다.'],
-['손전등','어둠 속에서 빛을 찾아','자기 쪽으로 구부러진 손전등. 낮에만 판매합니다.'],
-['무지갯빛 길리슈트','샤르망','무지갯빛 필름으로 만든 전투용 길리슈트. 매력적으로 숨는 용도. 모두가 당신을 봅니다.'],
-['백스텝 국가대표 운동화','백스텝의 국가대표','백미러가 달린 흰 운동화. 안전하게 뒤로 가는 용도.'],
-['비닐 손수건','안녕이란…','투명한 비닐 손수건. 아무것도 흡수하지 않습니다.'],
-['나무 미러볼','오늘 같은 밤이면','거의 나무인 미러볼. 반사는 내킬 때만 합니다.'],
-['선물용 귀마개','아… 이런 음악하시는구나.','벨벳 선물 상자에 든 귀마개 두 개. 보너스 트랙.']];
+['눈구멍 뚫린 수면안대','밤의여왕'],
+['열쇠가 든 유리상자','나의 유리상자'],
+['콘크리트 운동화','움직임의 공상'],
+['바퀴 없는 대리석 데크','엘레강스 스케이트보드'],
+['코르크로 막은 확성기','세상이 날 알아주지 않아도'],
+['결정 못 한 옥스퍼드화','갈까?말까?'],
+['손전등','어둠 속에서 빛을 찾아'],
+['무지갯빛 길리슈트','샤르망'],
+['백스텝 국가대표 운동화','백스텝의 국가대표'],
+['비닐 손수건','안녕이란…'],
+['나무 미러볼','오늘 같은 밤이면'],
+['선물용 귀마개','아… 이런 음악하시는구나.']];
 const KO_HEAR={reverb:'돌리면 방이 넓어집니다.',lowpass:'돌리면 음악이 물에 잠깁니다.',highpass:'돌리면 저음이 집에 갑니다.',phaser:'돌리면 소리가 빙빙 돕니다.',sidechain:'돌리면 음악이 울렁거립니다.'};
-const KO_LINES=['저... 저는 귀마개예요.','하는 일이 하나 있는데요. 안 하고 있어요.','제 짝을 잃어버렸어요.','무시하셔도 돼요. 익숙해요.','이 춤 연습한 건데. 보셨어요?','주머니 속에서 1년 있었어요.','저는 거의 스펀지예요.'];
+const KO_LINES=['저... 저는 무요이라고 해요.','하는 일이 하나 있는데요. 뭔지 까먹었어요!','제 짝을 잃어버렸어요.','무요이는 무시하셔도 돼요. 익숙해요.','이 춤 연습한 건데. 보셨어요?','주머니 속에서 1년 있었어요.','무요이는 거의 스펀지예요.'];
 const KO_PLEAS=['저... 무용한가요?','솔직히 말해 주세요. 저 무용해요?','더 작아질 수도 있어요.','네. 여기 조용히 서 있을게요.','갈 데가 없어요.','또 누르셨네요.','상자 속 열쇠도 상자가 있는데.'];
 /* ===== 여기까지 ===== */
 const UI={track:'Track',add:'Add to bag',inbag:'In bag',bag:'Bag',total:'Total',pay:'Pay',remove:'Remove',empty:'Your bag is empty.',
-done:'Order Complete',ono:'Order No.',r1:'What you bought does not exist,<br>so it can never break.',r2:'There is no parcel to wait for.<br>You already have all of it.',r3:'the use of the useless',r4:'「무용음악」 is not useless enough yet.<br>Follow @mooyongeumak.',
+done:'Order Complete!',ono:'Order No.',r1:'What you bought does not exist,<br>so it can never break.',r2:'There is no parcel to wait for.<br>You already have all of it.',r3:'the use of the useless',r4:'「무용음악」 is not useless enough yet.<br>Follow @mooyongeumak.',
 support:'Support @mooyongeumak',ph:'Leave a note. No name needed.',send:'Send anonymously',sent:'Sent. Thank you.',notsent:'Not sent. Please try again.',
-loading:'Loading sound...',fail:'Sound did not load. Touch the object to retry.'};
+loading:'Loading sound...',muted:'[Sound on]',fail:'Sound did not load. Touch the object to retry.'};
 let lang='en';try{if(localStorage.getItem('mooyongLang')==='ko')lang='ko'}catch(e){}
 {const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='kr')lang='ko';else if(q==='en')lang='en'}
 const ui=k=>(lang==='ko'?KO_UI:UI)[k],it=i=>(lang==='ko'?KO_ITEMS:items)[i],hear=m=>(lang==='ko'?KO_HEAR:HEAR)[m];
@@ -286,16 +298,16 @@ function route(v){if(popping)return;const h=v==='home'?'':v==='pdp'?'#t'+no(cur)
 function render(){popping=true;const h=location.hash,m=h.match(/^#t(0[1-9]|1[0-2])$/);if(m)open(+m[1]-1);else if(h==='#bag'){cart();show('bag')}else show(h==='#shop'?'shop':'home');popping=false}
 addEventListener('popstate',render);
 function show(v){$('navHome').className=v==='home'?'on':'';$('enter').className=v==='shop'||v==='pdp'?'on':'';$('bagBtn').className=v==='bag'?'on':'';for(const s of ['home','shop','pdp','bag'])$(s).hidden=s!==v;if(v!=='pdp'){stop();$('noise').hidden=true}scrollTo(0,0);route(v)}
-function open(i){cur=i;const t=it(i);$('stage').innerHTML=SPIN[i]?`<canvas id="obj" width="700" height="700" role="img" aria-label="${t[0]}"></canvas>`:`<img id="obj" src="${frame(i,0)}" alt="${t[0]}" draggable="false">`;if(SPIN[i])load(i);else for(let k=1;k<shots[i];k++)new Image().src=frame(i,k);$('name').textContent=`${ui('track')} ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=t[2]+' '+hear(MODE[i]);sync();show('pdp');setAngle(0);start()}
+function open(i){cur=i;const t=it(i);$('stage').innerHTML=SPIN[i]?`<canvas id="obj" width="700" height="700" role="img" aria-label="${t[0]}"></canvas>`:`<img id="obj" src="${frame(i,0)}" alt="${t[0]}" draggable="false">`;if(SPIN[i])load(i);else for(let k=1;k<shots[i];k++)new Image().src=frame(i,k);$('name').textContent=`${ui('track')} ${no(i)}`;$('meta').textContent=`${t[1]} · ${t[0]} · ${won(price[i])}`;$('desc').textContent=[t[2],hear(MODE[i])].filter(Boolean).join(' ');sync();show('pdp');setAngle(0);start()}
 function sync(){$('add').textContent=ui(bag.includes(cur)?'inbag':'add');$('bagBtn').textContent=`${ui('bag')} (${bag.length})`}
 /* 응원글 받는 곳: 구글 설문의 formResponse 주소와 entry 번호를 넣으면 작동 */
 let receipt={sum:0,no:'000000'};
 const NOTE={url:'https://docs.google.com/forms/d/e/1FAIpQLSdoNH_kIj-YFtHtxzc2zWpfwU-RuFEEdaYVLWyHUsz1gZU9Fw/formResponse',field:'entry.51797434'};
 function cart(){
  const total=won(bag.reduce((s,i)=>s+price[i],0));
- $('cart').innerHTML=done?`<div class="receipt"><h2>${ui('done')}</h2>
+ $('cart').innerHTML=done?`<div class="receipt"><h2 class="bang">${ui('done')}</h2>
   <p class="ono">${ui('ono')} ${receipt.no}</p>
-  <div class="total"><span>${ui('total')}</span><span><s>${won(receipt.sum)}</s> ₩0</span></div>
+  <div class="total"><span>${ui('total')}</span><span><s>${won(receipt.sum)}</s> <b id="zero">₩0</b></span></div>
   <p>${ui('r1')}</p>
   <p>${ui('r2')}</p>
   <p class="hanja">無用之用<br><small>${ui('r3')}</small></p>
@@ -307,6 +319,19 @@ function cart(){
   `<div class="total"><span>${ui('total')}</span><span>${total}</span></div><button class="buy wide" id="pay">${ui('pay')} ${total}</button>`:
  `<p class="thanks">${ui('empty')}</p>`;
 }
+/* 결제 순간: 제목이 쾅 찍히고, 금액이 ₩0까지 떨어지고, 무요이와 열쇠가 쏟아진다 */
+const PIX={key:['.kkk......','koo k.....','ko.okkkkkk','kooook.k.k','.kkk...k.k'],muyoi:['..kkkkk..','.klooook.','klwoowodk','klkookodk','kloooo dk','klokkoodk','kooooodk.','.kkkkkk..','..k..k...']};
+const PAL={k:'#1a1a1a',o:'#ff9d2e',l:'#ffd08a',d:'#c96f10',w:'#fff'},GOLD={k:'#5a4416',o:'#d9b04a'};
+function party(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ $('cart').querySelector('.receipt').classList.add('go');
+ const z=$('zero'),t0=performance.now(),from=receipt.sum;
+ const fall=t=>{const x=Math.min(1,Math.max(0,(t-t0-350)/1500));if(!z.isConnected)return;z.textContent=won(Math.round(from*Math.pow(1-x,3)/100)*100);if(x<1)requestAnimationFrame(fall);else{z.textContent='₩0';z.classList.add('hit')}};requestAnimationFrame(fall);
+ document.querySelector('.rain')?.remove();
+ const r=document.createElement('div');r.className='rain';r.setAttribute('aria-hidden','true');
+ const svg=(n,p)=>`<svg viewBox="0 0 10 9" shape-rendering="crispEdges">${PIX[n].map((l,y)=>[...l].map((c,x)=>p[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${p[c]}"/>`:'').join('')).join('')}</svg>`;
+ r.innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${(i*37+Math.random()*20)%96}%;width:${20+Math.random()*26|0}px;animation-duration:${(1.8+Math.random()*1.8).toFixed(2)}s;animation-delay:${(.15+Math.random()*1.5).toFixed(2)}s">${i%3?svg('key',GOLD):svg('muyoi',PAL)}</i>`).join('');
+ document.body.append(r);setTimeout(()=>r.remove(),5400)}
 $('cart').addEventListener('submit',async e=>{
  e.preventDefault();
  const msg=$('msg').value.trim(),state=$('noteState'),btn=e.target.querySelector('button');
@@ -362,11 +387,12 @@ function build(mode,buf){
 function automate(){if(rig)rig.update(amount())}
 let master;
 /* ask once: iPhone silent mode mutes Web Audio unless the page asks for playback */
-let asked=false;
-function answer(loud){asked=true;$('noise').hidden=true;try{if(loud&&navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}start()}
+let asked=false,mute=false;
+function answer(loud){asked=true;mute=!loud;$('noise').hidden=true;try{if(loud&&navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}start()}
 $('loud').onclick=()=>answer(true);$('shh').onclick=()=>answer(false);
 async function start(){
  if(!asked){$('noise').hidden=false;return}
+ if(mute){const b=document.createElement('button');b.className='link';b.style.minHeight='44px';b.textContent=ui('muted');b.onclick=()=>answer(true);$('load').replaceChildren(b);return}
  try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!master){master=ac.createGain();master.connect(ac.destination)}}catch(e){return}
  const i=cur;if(want===i){automate();return}stop(true);want=i;
  const note=$('load');note.textContent=ui('loading');
@@ -403,7 +429,7 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button');if
  else if(b.id==='add'){if(!bag.includes(cur))bag.push(cur);done=false;sync()}
  else if(b.id==='bagBtn'){cart();show('bag')}
  else if(b.dataset.rm){bag=bag.filter(i=>i!=b.dataset.rm);cart();sync()}
- else if(b.id==='pay'){receipt={sum:bag.reduce((s,i)=>s+price[i],0),no:String(Date.now()).slice(-6)};bag=[];done=true;cart();sync()}
+ else if(b.id==='pay'){receipt={sum:bag.reduce((s,i)=>s+price[i],0),no:String(Date.now()).slice(-6)};bag=[];done=true;cart();sync();scrollTo(0,0);party()}
 });
 const boot=d=>{bag=d?.bag||[];sync()};
 window.claude?.hot?.snapshot(()=>({bag}));
@@ -429,7 +455,7 @@ const arms=[[[0,2],[1,3],[16,6],[17,5]],[[0,6],[1,5],[16,2],[15,3]]];
 const rect=(x,y,c)=>`<rect x="${x+1}" y="${y}" width="1" height="1" fill="${c}"/>`;
 const draw=(rows,dy)=>rows.map((r,y)=>[...r].map((ch,x)=>C[ch]?rect(x,y+dy,C[ch]):'').join('')).join('');
 $('plug').innerHTML=`<svg viewBox="0 0 20 20">${frames.map((legs,f)=>`<g class="f${f+1}">${draw(body,2)}${draw(legs,15)}${arms[f].map(([x,y])=>rect(x-1,y+5,C.k)).join('')}</g>`).join('')}<g class="f3">${draw(sad,2)}${draw(frames[0],15)}${[[0,9],[0,10],[17,9],[17,10]].map(([x,y])=>rect(x-1,y,C.k)).join('')}</g></svg>`;
-const lines=['hi... i am an earplug.','i have one job. i am not doing it.','i lost my other half.','you can ignore me. i am used to it.','i practiced this dance. did you see.','i was in a pocket for a year.','i am mostly foam.'];
+const lines=['hi... i am muyoi.','i have one job. i forgot what it is!','i lost my other half.','you can ignore muyoi. muyoi is used to it.','i practiced this dance. did you see.','i was in a pocket for a year.','muyoi is mostly foam.'];
 const pleas=['am i... useless?','be honest. am i useless.','i can be smaller.','ok. i will stand here quietly.','i have nowhere else to go.','you pressed it again.','even the key in the box has a box.'];
 let n=0,m=0,t;
 const talk=(line,isSad)=>{clearTimeout(t);$('say').textContent=line;$('plug').classList.toggle('sad',isSad);if(isSad)t=setTimeout(()=>$('plug').classList.remove('sad'),3500)};
